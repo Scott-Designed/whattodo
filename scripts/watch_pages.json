@@ -6,21 +6,21 @@
    "chars": 841,
    "quiet": true,
    "since": "2026-10-12",
-   "read": "2026-11-19"
+   "read": "2026-11-23"
   },
   "parkconnect-find-activities": {
    "hash": "08c6468f9c67",
    "chars": 1663,
    "quiet": true,
    "since": "2026-10-29",
-   "read": "2026-11-19"
+   "read": "2026-11-23"
   },
   "ppf-fish-club": {
-   "hash": "402e17d7d6d0",
-   "chars": 11395,
+   "hash": "4ca2448a6bf1",
+   "chars": 11410,
    "quiet": null,
-   "since": "2026-11-19",
-   "read": "2026-11-19"
+   "since": "2026-11-23",
+   "read": "2026-11-23"
   }
  }
 }
