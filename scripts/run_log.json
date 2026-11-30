@@ -1,5 +1,1561 @@
 [
  {
+  "recorded_at": "2026-11-30T03:10:21Z",
+  "run_id": "46342600330",
+  "run_number": "37",
+  "trigger": "schedule",
+  "url": "https://github.com/Scott-Designed/whattodo/actions/runs/46342600330",
+  "steps": [
+   {
+    "name": "Surf Coast events calendar",
+    "script": "scrape_events.py",
+    "exit": 1,
+    "text": "reading https://www.surfcoastevents.com.au/wp-json/tribe/events/v1/events \u2026\n  surfcoastevents.com.au: 101 listings -> 57 series\nreading https://coastandbay.com.au/wp-json/tribe/events/v1/events \u2026\n  coastandbay.com.au: robots.txt says no \u2014 not read\n\nevent feeds \u2014 2026-11-30\n  source surfcoastevents.com.au \u2014 101 listings, 57 series, 1 new, 6 already held\n  source coastandbay.com.au \u2014 failed: robots.txt says no \u2014 not read\n  101 listings, 57 distinct series, 2144 events already in the database\n\nNEW \u2014 1\n  2026-12-12  community    Surfy Santa Photos and Face Painting       Torquay           surfcoastevents.com.\n\nDATE MOVED since we imported it \u2014 6\n      48  Aireys Inlet Market                        2026-10-11 -> 2026-12-27  (VERIFIED, left alone)\n      52  Riverbank Market                           2026-11-01 -> 2027-01-01  (VERIFIED, left alone)\n      53  Anglesea Twilight Market                   2026-11-06 -> 2026-12-04  (VERIFIED, left alone)\n      84  Torquay Parkrun                            2026-08-29 -> 2026-12-05  (VERIFIED, left alone)\n      86  Trebeck Reserve Parkrun                    2026-08-29 -> 2026-12-05  (VERIFIED, left alone)\n      88  Community Market \u2013 first Sunday of Month   2026-09-06 -> 2027-01-03  (VERIFIED, left alone)\n\nVENUE NAMES ADDED AS ALIASES \u2014 1\n  Torquay Visitor Information Centre         geocodes 4 m from place 46 Australian National Surfing Museum \u2014 same building, so 'Torquay Visitor Information Centre' becomes an alias rather than a second row\n\nSAME NAME already in the database \u2014 6, skipped\n    2455  Aireys Inlet Market \ud83c\udf81#grabyourgifts                    surfcoastevents.com.au\n    2457  Anglesea Twilight Market \ud83c\udf81#grabyourgifts               surfcoastevents.com.au\n      34  Cadel Evans Great Ocean Road Race                      surfcoastevents.com.au\n      28  Deans Marsh Festival                                   surfcoastevents.com.au\n      25  Great Ocean Road Running Festival                      surfcoastevents.com.au\n       9  Lorne Pier to Pub Swim                                 surfcoastevents.com.au\nadded event 2638: Surfy Santa Photos and Face Painting\n\n1 added unverified. Review: python3 scripts/sync.py pending",
+    "ok": false,
+    "ran": true,
+    "listings": 101,
+    "series": 57,
+    "new": 1,
+    "clashes": 6,
+    "added": 1,
+    "moved": 0,
+    "drift": [
+     {
+      "id": 48,
+      "name": "Aireys Inlet Market",
+      "from": "2026-10-11",
+      "to": "2026-12-27",
+      "locked": true
+     },
+     {
+      "id": 52,
+      "name": "Riverbank Market",
+      "from": "2026-11-01",
+      "to": "2027-01-01",
+      "locked": true
+     },
+     {
+      "id": 53,
+      "name": "Anglesea Twilight Market",
+      "from": "2026-11-06",
+      "to": "2026-12-04",
+      "locked": true
+     },
+     {
+      "id": 84,
+      "name": "Torquay Parkrun",
+      "from": "2026-08-29",
+      "to": "2026-12-05",
+      "locked": true
+     },
+     {
+      "id": 86,
+      "name": "Trebeck Reserve Parkrun",
+      "from": "2026-08-29",
+      "to": "2026-12-05",
+      "locked": true
+     },
+     {
+      "id": 88,
+      "name": "Community Market \u2013 first Sunday of Month",
+      "from": "2026-09-06",
+      "to": "2027-01-03",
+      "locked": true
+     }
+    ],
+    "sources": [
+     {
+      "name": "surfcoastevents.com.au",
+      "how": "WordPress JSON API (101 listings \u2192 57 series)",
+      "hint": null,
+      "state": "read",
+      "via": [
+       "The Events Calendar"
+      ],
+      "own": false,
+      "new": 1,
+      "dupe": 6
+     },
+     {
+      "name": "coastandbay.com.au",
+      "how": "failed: robots.txt says no \u2014 not read",
+      "hint": null,
+      "state": "failed",
+      "via": [
+       "The Events Calendar"
+      ],
+      "own": false,
+      "new": 0,
+      "dupe": 0
+     }
+    ]
+   },
+   {
+    "name": "Venue ticketing pages",
+    "script": "scrape_venues.py",
+    "exit": 0,
+    "text": "venue feeds \u2014 2026-11-30\n  359 venues, 124 with somewhere to look\n\n  1915 \u2014 nothing machine-readable\n\n  4 Pines X Boardriders \u2014 nothing machine-readable [homepage; no gig page found]\n\n  70D The Terrace \u2014 website is shared with other places \u2014 set events_url to read it\n\n  Aireys Pub \u2014 nothing machine-readable\n\n  Alt Rd Wines \u2014 nothing machine-readable\n\n  Apollo Bay Hotel \u2014 nothing machine-readable [homepage; no gig page found]\n\n  Apollo Bay Library \u2014 events_url is shared with other places \u2014 the feed importer covers these\n\n  Ashmore Arts \u2014 robots.txt asks us not to read it\n\n  Bannockburn Library \u2014 events_url is shared with other places \u2014 the feed importer covers these\n\n  Barwon Club Hotel \u2014 nothing machine-readable\n\n  Barwon Coast Discovery Centre \u2014 nothing machine-readable [homepage; no gig page found]\n\n  Barwon Heads Hotel \u2014 own listing (8 gigs); Oztix (7 gigs from 7 of 7 links)\n     2027-02-18  Osees                                          already there as 149\n\n  Barwon Heads Library \u2014 events_url is shared with other places \u2014 the feed importer covers these\n\n  Beav's Bar \u2014 nothing machine-readable\n\n  Bellarine Arts Centre \u2014 robots.txt asks us not to read it\n\n  Bellarine Catchment Network \u2014 schema.org on the page (12); Humanitix (24 gigs from 80 of 111 links)\n       venue: added venue 379 \"Carpark opposite Fisher Street, Portarlington\"\n     2026-12-02  Mudflat Meander in Portarlington               NEW  [high  verified]\n     2026-12-11  Mudflat Meander in Portarlington               NEW  [high  verified]\n       venue: added venue 380 \"Bellarine Rail Trail, intersection of Swan Bay Road (across from 619 Swan Bay Road)\"\n     2026-12-11  Weed, Walk and Talk along the Bellarine Rail   NEW  [high  verified]\n     2026-12-15  Mudflat Meander in Portarlington               NEW  [high  verified]\n       venue: added venue 381 \"Kurrak Playground\"\n     2027-01-04  Bush & Beach Discovery in Ocean Grove          NEW  [high  verified]\n       venue: added venue 382 \"Barwon Bluff\"\n     2027-01-06  Rockpool Ramble in Barwon Heads                NEW  [high  verified]\n     2027-01-10  Bush & Beach Discovery in Breamlea             NEW  [high  verified]\n       venue: added venue 383 \"Point Lonsdale Lighthouse (Queenscliffe Maritime Museum)\"\n     2027-01-11  Hooded Plover Walk 'n' Gawk in Point Lonsdal   NEW  [high  verified]\n\n  Bellarine Estate Winery \u2014 nothing machine-readable [found at / \u2014 set events_url to lock it in]\n\n  Bellbrae Estate \u2014 nothing machine-readable [homepage; no gig page found]\n\n  Bells Beach Brewing \u2014 nothing machine-readable [homepage; no gig page found]\n\n  Belmont Hotel \u2014 nothing machine-readable\n\n  Belmont Library \u2014 events_url is shared with other places \u2014 the feed importer covers these\n\n  Bennetts on Bellarine \u2014 nothing machine-readable\n\n  Bird Rock \u2014 nothing machine-readable [found at / \u2014 set events_url to lock it in]\n\n  Biyal-a Armstrong Creek Library \u2014 events_url is shared with other places \u2014 the feed importer covers these\n\n  Blackmans Brewery Torquay \u2014 schema.org on the page (7); Humanitix (19 gigs from 80 of 95 links)\n     2027-01-07  Blackman's Kitchen Pop-up at The Torquay SLS   already there as 2560\n     2027-01-14  Blackman's Kitchen Pop-up at The Torquay SLS   already there as 2562\n     2027-01-21  Blackman's Kitchen Pop-up at The Torquay SLS   already there as 2564\n\n  Bomboras \u2014 nothing machine-readable [homepage; no gig page found]\n\n  Boronggook Drysdale Library \u2014 events_url is shared with other places \u2014 the feed importer covers these\n\n  Canvas and Cork \u2014 nothing machine-readable [homepage; no gig page found]\n\n  Church Geelong \u2014 nothing machine-readable\n\n  Colac Library \u2014 events_url is shared with other places \u2014 the feed importer covers these\n\n  Corio Library \u2014 events_url is shared with other places \u2014 the feed importer covers these\n\n  Costa Hall \u2014 site did not respond\n\n  Creative Geelong Makers Hub \u2014 Eventbrite API (2)\n\n  Cuda Bar \u2014 site did not respond\n\n  Das Bierhaus \u2014 nothing machine-readable [homepage; no gig page found]\n\n  Deans Marsh Community Hall \u2014 nothing machine-readable [homepage; no gig page found]\n\n  Elephant & Castle Hotel \u2014 TryBooking (1 gigs from 1 of 1 links)\n\n  Entertainment by Vin \u2014 Eventbrite API (17)\n\n  Farm My School \u2013 Bellarine \u2014 nothing machine-readable [found at / \u2014 set events_url to lock it in]\n\n  Flying Brick Cider Co \u2014 Eventbrite API (5)\n\n  Forrest Mountain Bike and Cycling Club \u2014 nothing machine-readable [homepage; no gig page found]\n\n  Fyansford Hotel \u2014 nothing machine-readable [homepage; no gig page found]\n\n  Gather \u2014 robots.txt asks us not to read it\n\n  Geelong Arts Centre \u2014 site did not respond\n\n  Geelong Gallery \u2014 TryBooking (1 gigs from 2 of 2 links)\n\n  Geelong Library and Heritage Centre \u2014 events_url is shared with other places \u2014 the feed importer covers these\n\n  Geelong West Library \u2014 events_url is shared with other places \u2014 the feed importer covers these\n\n  Geelong West Neighbourhood House \u2014 Humanitix (2 gigs from 2 of 2 links) [found at / \u2014 set events_url to lock it in]\n\n  Gellibrand River Hotel \u2014 nothing machine-readable\n\n  Grand Hotel Portarlington \u2014 nothing machine-readable\n\n  Great Ocean Road Brewhouse \u2014 nothing machine-readable\n\n  Great Ocean Road Brewing \u2014 site did not respond\n\n  Great Ocean Road Brewing Taphouse \u2014 site did not respond\n\n  Highton Library \u2014 events_url is shared with other places \u2014 the feed importer covers these\n\n  Jan Juc Surf Life Saving Club \u2014 nothing machine-readable [homepage; no gig page found]\n\n  Kardinia Park Precinct \u2014 robots.txt asks us not to read it\n\n  Lambys Tavern \u2014 nothing machine-readable [homepage; no gig page found]\n\n  Lara Hotel \u2014 nothing machine-readable\n\n  Lara Library \u2014 events_url is shared with other places \u2014 the feed importer covers these\n\n  Last One Inn \u2014 nothing machine-readable [homepage; no gig page found]\n\n  Leopold Library \u2014 events_url is shared with other places \u2014 the feed importer covers these\n\n  Leura Park Estate \u2014 nothing machine-readable\n\n  Little Creatures Brewery \u2014 nothing machine-readable [homepage; no gig page found]\n\n  Lorne Hotel \u2014 nothing machine-readable [homepage; no gig page found]\n\n  Lorne Theatre \u2014 nothing machine-readable\n\n  Love House \u2014 nothing machine-readable [homepage; no gig page found]\n\n  Mount Moriac Hotel \u2014 nothing machine-readable\n\n  Mt Duneed Estate \u2014 nothing machine-readable\n\n  Mt Rothwell Safe Haven \u2014 Eventbrite API (10)\n\n  National Hotel \u2014 nothing machine-readable [homepage; no gig page found]\n\n  Newcomb Library \u2014 events_url is shared with other places \u2014 the feed importer covers these\n\n  Noble Rot Wine Store & Bar \u2014 nothing machine-readable [homepage; no gig page found]\n\n  Ocean Grind \u2014 Eventbrite API (3)\n\n  Ocean Grove Hotel \u2014 nothing machine-readable\n\n  Ocean Grove Library \u2014 events_url is shared with other places \u2014 the feed importer covers these\n\n  Old Geelong Gaol \u2014 nothing machine-readable [homepage; no gig page found]\n\n  Oneday Estate \u2014 Humanitix (2 gigs from 2 of 2 links)\n\n  Paddock Bakery - Geelong \u2014 nothing machine-readable\n\n  Patagonia Torquay \u2014 nothing machine-readable\n\n  Piano Bar Geelong \u2014 site did not respond\n\n  Pizzeria Adamo \u2014 Eventbrite API (1)\n\n  Platform Arts \u2014 Humanitix (14 gigs from 14 of 14 links) [found at / \u2014 set events_url to lock it in]\n\n  Provenance Wines \u2014 nothing machine-readable [homepage; no gig page found]\n\n  Queen of the West \u2014 nothing machine-readable\n\n  Queenscliff Brewhouse \u2014 nothing machine-readable [homepage; no gig page found]\n\n  Queenscliff Library \u2014 events_url is shared with other places \u2014 the feed importer covers these\n\n  Queenscliff Railway Station \u2014 nothing machine-readable [homepage; no gig page found]\n\n  Queenscliff Town Hall \u2014 robots.txt asks us not to read it\n\n  Royal Mail Hotel \u2014 nothing machine-readable\n\n  Saints and Sailors \u2014 nothing machine-readable [homepage; no gig page found]\n\n  Shoestring Playhouse \u2014 Humanitix (1 gigs from 3 of 3 links)\n\n  St Leonards Hotel by the Sea \u2014 nothing machine-readable\n\n  Surf Coast Environment Group \u2014 Humanitix (11 gigs from 65 of 65 links)\n\n  Surf Coast Mountain Bike Club \u2014 nothing machine-readable [homepage; no gig page found]\n\n  Surf Coast Shire Offices \u2014 nothing machine-readable [homepage; no gig page found]\n\n  The 18th Amendment Bar \u2014 nothing machine-readable [found at / \u2014 set events_url to lock it in]\n\n  The Blues Train \u2014 nothing machine-readable\n\n  The Book Bird \u2014 Eventbrite API (0)\n\n  The Book Club Social \u2014 Humanitix (12 gigs from 66 of 66 links)\n\n  The Chocolateries Great Ocean Road \u2014 nothing machine-readable\n\n  The Covenant Wine Bar \u2014 nothing machine-readable [homepage; no gig page found]\n\n  The Deck Geelong \u2014 nothing machine-readable\n\n  The Esplanade Hotel \u2014 nothing machine-readable [homepage; no gig page found]\n\n  The Fives \u2014 Eventbrite API (0)\n\n  The Grovedale Hotel \u2014 own listing (2 gigs over 6 pages); Oztix (1 gigs from 1 of 1 links)\n\n  The HOOP Gallery \u2014 Eventbrite API (2)\n\n  The Palais Geelong \u2014 nothing machine-readable [homepage; no gig page found]\n\n  The Sands Torquay \u2014 nothing machine-readable\n\n  The Sewing Collective \u2014 website is shared with other places \u2014 set events_url to read it\n\n  The Sound Doctor \u2014 schema.org on the page (2); Humanitix (14 gigs from 73 of 73 links)\n     2027-03-20  Gia Margaret (USA)                             already there as 2503\n\n  The Sphinx Hotel \u2014 Eventbrite (1) \u2014 needs an organiser page, or a person\n\n  The Telegraph Hotel \u2014 nothing machine-readable [homepage; no gig page found]\n\n  The Union Hotel Colac \u2014 nothing machine-readable\n\n  The Whiskery \u2014 site did not respond\n\n  The Wool Exchange Entertainment Complex \u2014 nothing machine-readable [found at / \u2014 set events_url to lock it in]\n\n  Torquay Bowls Club \u2014 Eventbrite API (0)\n\n  Torquay Community House \u2014 nothing machine-readable [homepage; no gig page found]\n\n  Torquay Hotel \u2014 own listing (16 gigs over 2 pages); Oztix (15 gigs from 16 of 16 links)\n\n  Warrnambool Community Garden \u2014 nothing machine-readable\n\n  Waurn Ponds Library \u2014 events_url is shared with other places \u2014 the feed importer covers these\n\n  Western Heights College Library \u2014 events_url is shared with other places \u2014 the feed importer covers these\n\n  Workers Club Geelong \u2014 nothing machine-readable [found at / \u2014 set events_url to lock it in]\n\n  Yellow Gums Performance Space \u2014 nothing machine-readable [homepage; no gig page found]\n\n  You Yangs Mountain Bike Club \u2014 nothing machine-readable [homepage; no gig page found]\n\nrooms not previously on file \u2014 5\n   added     Carpark opposite Fisher Street, Portarli   Portarlington\n   added     Bellarine Rail Trail, intersection of Sw   Mannerim\n   added     Kurrak Playground                          Ocean Grove\n   added     Barwon Bluff                               Barwon Heads\n   added     Point Lonsdale Lighthouse (Queenscliffe    Point Lonsdale\n\n8 new, 5 already in the database, 108 venue(s) with nothing readable\nadded event 2639: Mudflat Meander in Portarlington\nadded event 2640: Mudflat Meander in Portarlington\nadded event 2641: Weed, Walk and Talk along the Bellarine Rail Trail\nadded event 2642: Mudflat Meander in Portarlington\nadded event 2643: Bush & Beach Discovery in Ocean Grove\nadded event 2644: Rockpool Ramble in Barwon Heads\nadded event 2645: Bush & Beach Discovery in Breamlea\nadded event 2646: Hooded Plover Walk 'n' Gawk in Point Lonsdale\n\n8 added \u2014 8 auto-verified, 0 waiting for you at /admin",
+    "ok": true,
+    "ran": true,
+    "venues": 359,
+    "readable": 124,
+    "new": 8,
+    "dupes": 5,
+    "rooms": 5,
+    "added": 8,
+    "sources": [
+     {
+      "name": "1915",
+      "how": "nothing machine-readable",
+      "hint": null,
+      "state": "nothing",
+      "via": [],
+      "own": false,
+      "new": 0,
+      "dupe": 0
+     },
+     {
+      "name": "4 Pines X Boardriders",
+      "how": "nothing machine-readable",
+      "hint": "homepage; no gig page found",
+      "state": "nothing",
+      "via": [],
+      "own": false,
+      "new": 0,
+      "dupe": 0
+     },
+     {
+      "name": "70D The Terrace",
+      "how": "website is shared with other places \u2014 set events_url to read it",
+      "hint": null,
+      "state": "shared",
+      "via": [],
+      "own": false,
+      "new": 0,
+      "dupe": 0
+     },
+     {
+      "name": "Aireys Pub",
+      "how": "nothing machine-readable",
+      "hint": null,
+      "state": "nothing",
+      "via": [],
+      "own": false,
+      "new": 0,
+      "dupe": 0
+     },
+     {
+      "name": "Alt Rd Wines",
+      "how": "nothing machine-readable",
+      "hint": null,
+      "state": "nothing",
+      "via": [],
+      "own": false,
+      "new": 0,
+      "dupe": 0
+     },
+     {
+      "name": "Apollo Bay Hotel",
+      "how": "nothing machine-readable",
+      "hint": "homepage; no gig page found",
+      "state": "nothing",
+      "via": [],
+      "own": false,
+      "new": 0,
+      "dupe": 0
+     },
+     {
+      "name": "Apollo Bay Library",
+      "how": "events_url is shared with other places \u2014 the feed importer covers these",
+      "hint": null,
+      "state": "shared",
+      "via": [],
+      "own": false,
+      "new": 0,
+      "dupe": 0
+     },
+     {
+      "name": "Ashmore Arts",
+      "how": "robots.txt asks us not to read it",
+      "hint": null,
+      "state": "refused",
+      "via": [],
+      "own": false,
+      "new": 0,
+      "dupe": 0
+     },
+     {
+      "name": "Bannockburn Library",
+      "how": "events_url is shared with other places \u2014 the feed importer covers these",
+      "hint": null,
+      "state": "shared",
+      "via": [],
+      "own": false,
+      "new": 0,
+      "dupe": 0
+     },
+     {
+      "name": "Barwon Club Hotel",
+      "how": "nothing machine-readable",
+      "hint": null,
+      "state": "nothing",
+      "via": [],
+      "own": false,
+      "new": 0,
+      "dupe": 0
+     },
+     {
+      "name": "Barwon Coast Discovery Centre",
+      "how": "nothing machine-readable",
+      "hint": "homepage; no gig page found",
+      "state": "nothing",
+      "via": [],
+      "own": false,
+      "new": 0,
+      "dupe": 0
+     },
+     {
+      "name": "Barwon Heads Hotel",
+      "how": "own listing (8 gigs); Oztix (7 gigs from 7 of 7 links)",
+      "hint": null,
+      "state": "read",
+      "via": [
+       "Oztix"
+      ],
+      "own": true,
+      "new": 0,
+      "dupe": 1
+     },
+     {
+      "name": "Barwon Heads Library",
+      "how": "events_url is shared with other places \u2014 the feed importer covers these",
+      "hint": null,
+      "state": "shared",
+      "via": [],
+      "own": false,
+      "new": 0,
+      "dupe": 0
+     },
+     {
+      "name": "Beav's Bar",
+      "how": "nothing machine-readable",
+      "hint": null,
+      "state": "nothing",
+      "via": [],
+      "own": false,
+      "new": 0,
+      "dupe": 0
+     },
+     {
+      "name": "Bellarine Arts Centre",
+      "how": "robots.txt asks us not to read it",
+      "hint": null,
+      "state": "refused",
+      "via": [],
+      "own": false,
+      "new": 0,
+      "dupe": 0
+     },
+     {
+      "name": "Bellarine Catchment Network",
+      "how": "schema.org on the page (12); Humanitix (24 gigs from 80 of 111 links)",
+      "hint": null,
+      "state": "read",
+      "via": [
+       "Humanitix"
+      ],
+      "own": false,
+      "new": 8,
+      "dupe": 0
+     },
+     {
+      "name": "Bellarine Estate Winery",
+      "how": "nothing machine-readable",
+      "hint": "found at / \u2014 set events_url to lock it in",
+      "state": "nothing",
+      "via": [],
+      "own": false,
+      "new": 0,
+      "dupe": 0
+     },
+     {
+      "name": "Bellbrae Estate",
+      "how": "nothing machine-readable",
+      "hint": "homepage; no gig page found",
+      "state": "nothing",
+      "via": [],
+      "own": false,
+      "new": 0,
+      "dupe": 0
+     },
+     {
+      "name": "Bells Beach Brewing",
+      "how": "nothing machine-readable",
+      "hint": "homepage; no gig page found",
+      "state": "nothing",
+      "via": [],
+      "own": false,
+      "new": 0,
+      "dupe": 0
+     },
+     {
+      "name": "Belmont Hotel",
+      "how": "nothing machine-readable",
+      "hint": null,
+      "state": "nothing",
+      "via": [],
+      "own": false,
+      "new": 0,
+      "dupe": 0
+     },
+     {
+      "name": "Belmont Library",
+      "how": "events_url is shared with other places \u2014 the feed importer covers these",
+      "hint": null,
+      "state": "shared",
+      "via": [],
+      "own": false,
+      "new": 0,
+      "dupe": 0
+     },
+     {
+      "name": "Bennetts on Bellarine",
+      "how": "nothing machine-readable",
+      "hint": null,
+      "state": "nothing",
+      "via": [],
+      "own": false,
+      "new": 0,
+      "dupe": 0
+     },
+     {
+      "name": "Bird Rock",
+      "how": "nothing machine-readable",
+      "hint": "found at / \u2014 set events_url to lock it in",
+      "state": "nothing",
+      "via": [],
+      "own": false,
+      "new": 0,
+      "dupe": 0
+     },
+     {
+      "name": "Biyal-a Armstrong Creek Library",
+      "how": "events_url is shared with other places \u2014 the feed importer covers these",
+      "hint": null,
+      "state": "shared",
+      "via": [],
+      "own": false,
+      "new": 0,
+      "dupe": 0
+     },
+     {
+      "name": "Blackmans Brewery Torquay",
+      "how": "schema.org on the page (7); Humanitix (19 gigs from 80 of 95 links)",
+      "hint": null,
+      "state": "read",
+      "via": [
+       "Humanitix"
+      ],
+      "own": false,
+      "new": 0,
+      "dupe": 3
+     },
+     {
+      "name": "Bomboras",
+      "how": "nothing machine-readable",
+      "hint": "homepage; no gig page found",
+      "state": "nothing",
+      "via": [],
+      "own": false,
+      "new": 0,
+      "dupe": 0
+     },
+     {
+      "name": "Boronggook Drysdale Library",
+      "how": "events_url is shared with other places \u2014 the feed importer covers these",
+      "hint": null,
+      "state": "shared",
+      "via": [],
+      "own": false,
+      "new": 0,
+      "dupe": 0
+     },
+     {
+      "name": "Canvas and Cork",
+      "how": "nothing machine-readable",
+      "hint": "homepage; no gig page found",
+      "state": "nothing",
+      "via": [],
+      "own": false,
+      "new": 0,
+      "dupe": 0
+     },
+     {
+      "name": "Church Geelong",
+      "how": "nothing machine-readable",
+      "hint": null,
+      "state": "nothing",
+      "via": [],
+      "own": false,
+      "new": 0,
+      "dupe": 0
+     },
+     {
+      "name": "Colac Library",
+      "how": "events_url is shared with other places \u2014 the feed importer covers these",
+      "hint": null,
+      "state": "shared",
+      "via": [],
+      "own": false,
+      "new": 0,
+      "dupe": 0
+     },
+     {
+      "name": "Corio Library",
+      "how": "events_url is shared with other places \u2014 the feed importer covers these",
+      "hint": null,
+      "state": "shared",
+      "via": [],
+      "own": false,
+      "new": 0,
+      "dupe": 0
+     },
+     {
+      "name": "Costa Hall",
+      "how": "site did not respond",
+      "hint": null,
+      "state": "dead",
+      "via": [],
+      "own": false,
+      "new": 0,
+      "dupe": 0
+     },
+     {
+      "name": "Creative Geelong Makers Hub",
+      "how": "Eventbrite API (2)",
+      "hint": null,
+      "state": "read",
+      "via": [
+       "Eventbrite"
+      ],
+      "own": false,
+      "new": 0,
+      "dupe": 0
+     },
+     {
+      "name": "Cuda Bar",
+      "how": "site did not respond",
+      "hint": null,
+      "state": "dead",
+      "via": [],
+      "own": false,
+      "new": 0,
+      "dupe": 0
+     },
+     {
+      "name": "Das Bierhaus",
+      "how": "nothing machine-readable",
+      "hint": "homepage; no gig page found",
+      "state": "nothing",
+      "via": [],
+      "own": false,
+      "new": 0,
+      "dupe": 0
+     },
+     {
+      "name": "Deans Marsh Community Hall",
+      "how": "nothing machine-readable",
+      "hint": "homepage; no gig page found",
+      "state": "nothing",
+      "via": [],
+      "own": false,
+      "new": 0,
+      "dupe": 0
+     },
+     {
+      "name": "Elephant & Castle Hotel",
+      "how": "TryBooking (1 gigs from 1 of 1 links)",
+      "hint": null,
+      "state": "read",
+      "via": [
+       "TryBooking"
+      ],
+      "own": false,
+      "new": 0,
+      "dupe": 0
+     },
+     {
+      "name": "Entertainment by Vin",
+      "how": "Eventbrite API (17)",
+      "hint": null,
+      "state": "read",
+      "via": [
+       "Eventbrite"
+      ],
+      "own": false,
+      "new": 0,
+      "dupe": 0
+     },
+     {
+      "name": "Farm My School \u2013 Bellarine",
+      "how": "nothing machine-readable",
+      "hint": "found at / \u2014 set events_url to lock it in",
+      "state": "nothing",
+      "via": [],
+      "own": false,
+      "new": 0,
+      "dupe": 0
+     },
+     {
+      "name": "Flying Brick Cider Co",
+      "how": "Eventbrite API (5)",
+      "hint": null,
+      "state": "read",
+      "via": [
+       "Eventbrite"
+      ],
+      "own": false,
+      "new": 0,
+      "dupe": 0
+     },
+     {
+      "name": "Forrest Mountain Bike and Cycling Club",
+      "how": "nothing machine-readable",
+      "hint": "homepage; no gig page found",
+      "state": "nothing",
+      "via": [],
+      "own": false,
+      "new": 0,
+      "dupe": 0
+     },
+     {
+      "name": "Fyansford Hotel",
+      "how": "nothing machine-readable",
+      "hint": "homepage; no gig page found",
+      "state": "nothing",
+      "via": [],
+      "own": false,
+      "new": 0,
+      "dupe": 0
+     },
+     {
+      "name": "Gather",
+      "how": "robots.txt asks us not to read it",
+      "hint": null,
+      "state": "refused",
+      "via": [],
+      "own": false,
+      "new": 0,
+      "dupe": 0
+     },
+     {
+      "name": "Geelong Arts Centre",
+      "how": "site did not respond",
+      "hint": null,
+      "state": "dead",
+      "via": [],
+      "own": false,
+      "new": 0,
+      "dupe": 0
+     },
+     {
+      "name": "Geelong Gallery",
+      "how": "TryBooking (1 gigs from 2 of 2 links)",
+      "hint": null,
+      "state": "read",
+      "via": [
+       "TryBooking"
+      ],
+      "own": false,
+      "new": 0,
+      "dupe": 0
+     },
+     {
+      "name": "Geelong Library and Heritage Centre",
+      "how": "events_url is shared with other places \u2014 the feed importer covers these",
+      "hint": null,
+      "state": "shared",
+      "via": [],
+      "own": false,
+      "new": 0,
+      "dupe": 0
+     },
+     {
+      "name": "Geelong West Library",
+      "how": "events_url is shared with other places \u2014 the feed importer covers these",
+      "hint": null,
+      "state": "shared",
+      "via": [],
+      "own": false,
+      "new": 0,
+      "dupe": 0
+     },
+     {
+      "name": "Geelong West Neighbourhood House",
+      "how": "Humanitix (2 gigs from 2 of 2 links)",
+      "hint": "found at / \u2014 set events_url to lock it in",
+      "state": "read",
+      "via": [
+       "Humanitix"
+      ],
+      "own": false,
+      "new": 0,
+      "dupe": 0
+     },
+     {
+      "name": "Gellibrand River Hotel",
+      "how": "nothing machine-readable",
+      "hint": null,
+      "state": "nothing",
+      "via": [],
+      "own": false,
+      "new": 0,
+      "dupe": 0
+     },
+     {
+      "name": "Grand Hotel Portarlington",
+      "how": "nothing machine-readable",
+      "hint": null,
+      "state": "nothing",
+      "via": [],
+      "own": false,
+      "new": 0,
+      "dupe": 0
+     },
+     {
+      "name": "Great Ocean Road Brewhouse",
+      "how": "nothing machine-readable",
+      "hint": null,
+      "state": "nothing",
+      "via": [],
+      "own": false,
+      "new": 0,
+      "dupe": 0
+     },
+     {
+      "name": "Great Ocean Road Brewing",
+      "how": "site did not respond",
+      "hint": null,
+      "state": "dead",
+      "via": [],
+      "own": false,
+      "new": 0,
+      "dupe": 0
+     },
+     {
+      "name": "Great Ocean Road Brewing Taphouse",
+      "how": "site did not respond",
+      "hint": null,
+      "state": "dead",
+      "via": [],
+      "own": false,
+      "new": 0,
+      "dupe": 0
+     },
+     {
+      "name": "Highton Library",
+      "how": "events_url is shared with other places \u2014 the feed importer covers these",
+      "hint": null,
+      "state": "shared",
+      "via": [],
+      "own": false,
+      "new": 0,
+      "dupe": 0
+     },
+     {
+      "name": "Jan Juc Surf Life Saving Club",
+      "how": "nothing machine-readable",
+      "hint": "homepage; no gig page found",
+      "state": "nothing",
+      "via": [],
+      "own": false,
+      "new": 0,
+      "dupe": 0
+     },
+     {
+      "name": "Kardinia Park Precinct",
+      "how": "robots.txt asks us not to read it",
+      "hint": null,
+      "state": "refused",
+      "via": [],
+      "own": false,
+      "new": 0,
+      "dupe": 0
+     },
+     {
+      "name": "Lambys Tavern",
+      "how": "nothing machine-readable",
+      "hint": "homepage; no gig page found",
+      "state": "nothing",
+      "via": [],
+      "own": false,
+      "new": 0,
+      "dupe": 0
+     },
+     {
+      "name": "Lara Hotel",
+      "how": "nothing machine-readable",
+      "hint": null,
+      "state": "nothing",
+      "via": [],
+      "own": false,
+      "new": 0,
+      "dupe": 0
+     },
+     {
+      "name": "Lara Library",
+      "how": "events_url is shared with other places \u2014 the feed importer covers these",
+      "hint": null,
+      "state": "shared",
+      "via": [],
+      "own": false,
+      "new": 0,
+      "dupe": 0
+     },
+     {
+      "name": "Last One Inn",
+      "how": "nothing machine-readable",
+      "hint": "homepage; no gig page found",
+      "state": "nothing",
+      "via": [],
+      "own": false,
+      "new": 0,
+      "dupe": 0
+     },
+     {
+      "name": "Leopold Library",
+      "how": "events_url is shared with other places \u2014 the feed importer covers these",
+      "hint": null,
+      "state": "shared",
+      "via": [],
+      "own": false,
+      "new": 0,
+      "dupe": 0
+     },
+     {
+      "name": "Leura Park Estate",
+      "how": "nothing machine-readable",
+      "hint": null,
+      "state": "nothing",
+      "via": [],
+      "own": false,
+      "new": 0,
+      "dupe": 0
+     },
+     {
+      "name": "Little Creatures Brewery",
+      "how": "nothing machine-readable",
+      "hint": "homepage; no gig page found",
+      "state": "nothing",
+      "via": [],
+      "own": false,
+      "new": 0,
+      "dupe": 0
+     },
+     {
+      "name": "Lorne Hotel",
+      "how": "nothing machine-readable",
+      "hint": "homepage; no gig page found",
+      "state": "nothing",
+      "via": [],
+      "own": false,
+      "new": 0,
+      "dupe": 0
+     },
+     {
+      "name": "Lorne Theatre",
+      "how": "nothing machine-readable",
+      "hint": null,
+      "state": "nothing",
+      "via": [],
+      "own": false,
+      "new": 0,
+      "dupe": 0
+     },
+     {
+      "name": "Love House",
+      "how": "nothing machine-readable",
+      "hint": "homepage; no gig page found",
+      "state": "nothing",
+      "via": [],
+      "own": false,
+      "new": 0,
+      "dupe": 0
+     },
+     {
+      "name": "Mount Moriac Hotel",
+      "how": "nothing machine-readable",
+      "hint": null,
+      "state": "nothing",
+      "via": [],
+      "own": false,
+      "new": 0,
+      "dupe": 0
+     },
+     {
+      "name": "Mt Duneed Estate",
+      "how": "nothing machine-readable",
+      "hint": null,
+      "state": "nothing",
+      "via": [],
+      "own": false,
+      "new": 0,
+      "dupe": 0
+     },
+     {
+      "name": "Mt Rothwell Safe Haven",
+      "how": "Eventbrite API (10)",
+      "hint": null,
+      "state": "read",
+      "via": [
+       "Eventbrite"
+      ],
+      "own": false,
+      "new": 0,
+      "dupe": 0
+     },
+     {
+      "name": "National Hotel",
+      "how": "nothing machine-readable",
+      "hint": "homepage; no gig page found",
+      "state": "nothing",
+      "via": [],
+      "own": false,
+      "new": 0,
+      "dupe": 0
+     },
+     {
+      "name": "Newcomb Library",
+      "how": "events_url is shared with other places \u2014 the feed importer covers these",
+      "hint": null,
+      "state": "shared",
+      "via": [],
+      "own": false,
+      "new": 0,
+      "dupe": 0
+     },
+     {
+      "name": "Noble Rot Wine Store & Bar",
+      "how": "nothing machine-readable",
+      "hint": "homepage; no gig page found",
+      "state": "nothing",
+      "via": [],
+      "own": false,
+      "new": 0,
+      "dupe": 0
+     },
+     {
+      "name": "Ocean Grind",
+      "how": "Eventbrite API (3)",
+      "hint": null,
+      "state": "read",
+      "via": [
+       "Eventbrite"
+      ],
+      "own": false,
+      "new": 0,
+      "dupe": 0
+     },
+     {
+      "name": "Ocean Grove Hotel",
+      "how": "nothing machine-readable",
+      "hint": null,
+      "state": "nothing",
+      "via": [],
+      "own": false,
+      "new": 0,
+      "dupe": 0
+     },
+     {
+      "name": "Ocean Grove Library",
+      "how": "events_url is shared with other places \u2014 the feed importer covers these",
+      "hint": null,
+      "state": "shared",
+      "via": [],
+      "own": false,
+      "new": 0,
+      "dupe": 0
+     },
+     {
+      "name": "Old Geelong Gaol",
+      "how": "nothing machine-readable",
+      "hint": "homepage; no gig page found",
+      "state": "nothing",
+      "via": [],
+      "own": false,
+      "new": 0,
+      "dupe": 0
+     },
+     {
+      "name": "Oneday Estate",
+      "how": "Humanitix (2 gigs from 2 of 2 links)",
+      "hint": null,
+      "state": "read",
+      "via": [
+       "Humanitix"
+      ],
+      "own": false,
+      "new": 0,
+      "dupe": 0
+     },
+     {
+      "name": "Paddock Bakery - Geelong",
+      "how": "nothing machine-readable",
+      "hint": null,
+      "state": "nothing",
+      "via": [],
+      "own": false,
+      "new": 0,
+      "dupe": 0
+     },
+     {
+      "name": "Patagonia Torquay",
+      "how": "nothing machine-readable",
+      "hint": null,
+      "state": "nothing",
+      "via": [],
+      "own": false,
+      "new": 0,
+      "dupe": 0
+     },
+     {
+      "name": "Piano Bar Geelong",
+      "how": "site did not respond",
+      "hint": null,
+      "state": "dead",
+      "via": [],
+      "own": false,
+      "new": 0,
+      "dupe": 0
+     },
+     {
+      "name": "Pizzeria Adamo",
+      "how": "Eventbrite API (1)",
+      "hint": null,
+      "state": "read",
+      "via": [
+       "Eventbrite"
+      ],
+      "own": false,
+      "new": 0,
+      "dupe": 0
+     },
+     {
+      "name": "Platform Arts",
+      "how": "Humanitix (14 gigs from 14 of 14 links)",
+      "hint": "found at / \u2014 set events_url to lock it in",
+      "state": "read",
+      "via": [
+       "Humanitix"
+      ],
+      "own": false,
+      "new": 0,
+      "dupe": 0
+     },
+     {
+      "name": "Provenance Wines",
+      "how": "nothing machine-readable",
+      "hint": "homepage; no gig page found",
+      "state": "nothing",
+      "via": [],
+      "own": false,
+      "new": 0,
+      "dupe": 0
+     },
+     {
+      "name": "Queen of the West",
+      "how": "nothing machine-readable",
+      "hint": null,
+      "state": "nothing",
+      "via": [],
+      "own": false,
+      "new": 0,
+      "dupe": 0
+     },
+     {
+      "name": "Queenscliff Brewhouse",
+      "how": "nothing machine-readable",
+      "hint": "homepage; no gig page found",
+      "state": "nothing",
+      "via": [],
+      "own": false,
+      "new": 0,
+      "dupe": 0
+     },
+     {
+      "name": "Queenscliff Library",
+      "how": "events_url is shared with other places \u2014 the feed importer covers these",
+      "hint": null,
+      "state": "shared",
+      "via": [],
+      "own": false,
+      "new": 0,
+      "dupe": 0
+     },
+     {
+      "name": "Queenscliff Railway Station",
+      "how": "nothing machine-readable",
+      "hint": "homepage; no gig page found",
+      "state": "nothing",
+      "via": [],
+      "own": false,
+      "new": 0,
+      "dupe": 0
+     },
+     {
+      "name": "Queenscliff Town Hall",
+      "how": "robots.txt asks us not to read it",
+      "hint": null,
+      "state": "refused",
+      "via": [],
+      "own": false,
+      "new": 0,
+      "dupe": 0
+     },
+     {
+      "name": "Royal Mail Hotel",
+      "how": "nothing machine-readable",
+      "hint": null,
+      "state": "nothing",
+      "via": [],
+      "own": false,
+      "new": 0,
+      "dupe": 0
+     },
+     {
+      "name": "Saints and Sailors",
+      "how": "nothing machine-readable",
+      "hint": "homepage; no gig page found",
+      "state": "nothing",
+      "via": [],
+      "own": false,
+      "new": 0,
+      "dupe": 0
+     },
+     {
+      "name": "Shoestring Playhouse",
+      "how": "Humanitix (1 gigs from 3 of 3 links)",
+      "hint": null,
+      "state": "read",
+      "via": [
+       "Humanitix"
+      ],
+      "own": false,
+      "new": 0,
+      "dupe": 0
+     },
+     {
+      "name": "St Leonards Hotel by the Sea",
+      "how": "nothing machine-readable",
+      "hint": null,
+      "state": "nothing",
+      "via": [],
+      "own": false,
+      "new": 0,
+      "dupe": 0
+     },
+     {
+      "name": "Surf Coast Environment Group",
+      "how": "Humanitix (11 gigs from 65 of 65 links)",
+      "hint": null,
+      "state": "read",
+      "via": [
+       "Humanitix"
+      ],
+      "own": false,
+      "new": 0,
+      "dupe": 0
+     },
+     {
+      "name": "Surf Coast Mountain Bike Club",
+      "how": "nothing machine-readable",
+      "hint": "homepage; no gig page found",
+      "state": "nothing",
+      "via": [],
+      "own": false,
+      "new": 0,
+      "dupe": 0
+     },
+     {
+      "name": "Surf Coast Shire Offices",
+      "how": "nothing machine-readable",
+      "hint": "homepage; no gig page found",
+      "state": "nothing",
+      "via": [],
+      "own": false,
+      "new": 0,
+      "dupe": 0
+     },
+     {
+      "name": "The 18th Amendment Bar",
+      "how": "nothing machine-readable",
+      "hint": "found at / \u2014 set events_url to lock it in",
+      "state": "nothing",
+      "via": [],
+      "own": false,
+      "new": 0,
+      "dupe": 0
+     },
+     {
+      "name": "The Blues Train",
+      "how": "nothing machine-readable",
+      "hint": null,
+      "state": "nothing",
+      "via": [],
+      "own": false,
+      "new": 0,
+      "dupe": 0
+     },
+     {
+      "name": "The Book Bird",
+      "how": "Eventbrite API (0)",
+      "hint": null,
+      "state": "read",
+      "via": [
+       "Eventbrite"
+      ],
+      "own": false,
+      "new": 0,
+      "dupe": 0
+     },
+     {
+      "name": "The Book Club Social",
+      "how": "Humanitix (12 gigs from 66 of 66 links)",
+      "hint": null,
+      "state": "read",
+      "via": [
+       "Humanitix"
+      ],
+      "own": false,
+      "new": 0,
+      "dupe": 0
+     },
+     {
+      "name": "The Chocolateries Great Ocean Road",
+      "how": "nothing machine-readable",
+      "hint": null,
+      "state": "nothing",
+      "via": [],
+      "own": false,
+      "new": 0,
+      "dupe": 0
+     },
+     {
+      "name": "The Covenant Wine Bar",
+      "how": "nothing machine-readable",
+      "hint": "homepage; no gig page found",
+      "state": "nothing",
+      "via": [],
+      "own": false,
+      "new": 0,
+      "dupe": 0
+     },
+     {
+      "name": "The Deck Geelong",
+      "how": "nothing machine-readable",
+      "hint": null,
+      "state": "nothing",
+      "via": [],
+      "own": false,
+      "new": 0,
+      "dupe": 0
+     },
+     {
+      "name": "The Esplanade Hotel",
+      "how": "nothing machine-readable",
+      "hint": "homepage; no gig page found",
+      "state": "nothing",
+      "via": [],
+      "own": false,
+      "new": 0,
+      "dupe": 0
+     },
+     {
+      "name": "The Fives",
+      "how": "Eventbrite API (0)",
+      "hint": null,
+      "state": "read",
+      "via": [
+       "Eventbrite"
+      ],
+      "own": false,
+      "new": 0,
+      "dupe": 0
+     },
+     {
+      "name": "The Grovedale Hotel",
+      "how": "own listing (2 gigs over 6 pages); Oztix (1 gigs from 1 of 1 links)",
+      "hint": null,
+      "state": "read",
+      "via": [
+       "Oztix"
+      ],
+      "own": true,
+      "new": 0,
+      "dupe": 0
+     },
+     {
+      "name": "The HOOP Gallery",
+      "how": "Eventbrite API (2)",
+      "hint": null,
+      "state": "read",
+      "via": [
+       "Eventbrite"
+      ],
+      "own": false,
+      "new": 0,
+      "dupe": 0
+     },
+     {
+      "name": "The Palais Geelong",
+      "how": "nothing machine-readable",
+      "hint": "homepage; no gig page found",
+      "state": "nothing",
+      "via": [],
+      "own": false,
+      "new": 0,
+      "dupe": 0
+     },
+     {
+      "name": "The Sands Torquay",
+      "how": "nothing machine-readable",
+      "hint": null,
+      "state": "nothing",
+      "via": [],
+      "own": false,
+      "new": 0,
+      "dupe": 0
+     },
+     {
+      "name": "The Sewing Collective",
+      "how": "website is shared with other places \u2014 set events_url to read it",
+      "hint": null,
+      "state": "shared",
+      "via": [],
+      "own": false,
+      "new": 0,
+      "dupe": 0
+     },
+     {
+      "name": "The Sound Doctor",
+      "how": "schema.org on the page (2); Humanitix (14 gigs from 73 of 73 links)",
+      "hint": null,
+      "state": "read",
+      "via": [
+       "Humanitix"
+      ],
+      "own": false,
+      "new": 0,
+      "dupe": 1
+     },
+     {
+      "name": "The Sphinx Hotel",
+      "how": "Eventbrite (1) \u2014 needs an organiser page, or a person",
+      "hint": null,
+      "state": "read",
+      "via": [
+       "Eventbrite"
+      ],
+      "own": false,
+      "new": 0,
+      "dupe": 0
+     },
+     {
+      "name": "The Telegraph Hotel",
+      "how": "nothing machine-readable",
+      "hint": "homepage; no gig page found",
+      "state": "nothing",
+      "via": [],
+      "own": false,
+      "new": 0,
+      "dupe": 0
+     },
+     {
+      "name": "The Union Hotel Colac",
+      "how": "nothing machine-readable",
+      "hint": null,
+      "state": "nothing",
+      "via": [],
+      "own": false,
+      "new": 0,
+      "dupe": 0
+     },
+     {
+      "name": "The Whiskery",
+      "how": "site did not respond",
+      "hint": null,
+      "state": "dead",
+      "via": [],
+      "own": false,
+      "new": 0,
+      "dupe": 0
+     },
+     {
+      "name": "The Wool Exchange Entertainment Complex",
+      "how": "nothing machine-readable",
+      "hint": "found at / \u2014 set events_url to lock it in",
+      "state": "nothing",
+      "via": [],
+      "own": false,
+      "new": 0,
+      "dupe": 0
+     },
+     {
+      "name": "Torquay Bowls Club",
+      "how": "Eventbrite API (0)",
+      "hint": null,
+      "state": "read",
+      "via": [
+       "Eventbrite"
+      ],
+      "own": false,
+      "new": 0,
+      "dupe": 0
+     },
+     {
+      "name": "Torquay Community House",
+      "how": "nothing machine-readable",
+      "hint": "homepage; no gig page found",
+      "state": "nothing",
+      "via": [],
+      "own": false,
+      "new": 0,
+      "dupe": 0
+     },
+     {
+      "name": "Torquay Hotel",
+      "how": "own listing (16 gigs over 2 pages); Oztix (15 gigs from 16 of 16 links)",
+      "hint": null,
+      "state": "read",
+      "via": [
+       "Oztix"
+      ],
+      "own": true,
+      "new": 0,
+      "dupe": 0
+     },
+     {
+      "name": "Warrnambool Community Garden",
+      "how": "nothing machine-readable",
+      "hint": null,
+      "state": "nothing",
+      "via": [],
+      "own": false,
+      "new": 0,
+      "dupe": 0
+     },
+     {
+      "name": "Waurn Ponds Library",
+      "how": "events_url is shared with other places \u2014 the feed importer covers these",
+      "hint": null,
+      "state": "shared",
+      "via": [],
+      "own": false,
+      "new": 0,
+      "dupe": 0
+     },
+     {
+      "name": "Western Heights College Library",
+      "how": "events_url is shared with other places \u2014 the feed importer covers these",
+      "hint": null,
+      "state": "shared",
+      "via": [],
+      "own": false,
+      "new": 0,
+      "dupe": 0
+     },
+     {
+      "name": "Workers Club Geelong",
+      "how": "nothing machine-readable",
+      "hint": "found at / \u2014 set events_url to lock it in",
+      "state": "nothing",
+      "via": [],
+      "own": false,
+      "new": 0,
+      "dupe": 0
+     },
+     {
+      "name": "Yellow Gums Performance Space",
+      "how": "nothing machine-readable",
+      "hint": "homepage; no gig page found",
+      "state": "nothing",
+      "via": [],
+      "own": false,
+      "new": 0,
+      "dupe": 0
+     },
+     {
+      "name": "You Yangs Mountain Bike Club",
+      "how": "nothing machine-readable",
+      "hint": "homepage; no gig page found",
+      "state": "nothing",
+      "via": [],
+      "own": false,
+      "new": 0,
+      "dupe": 0
+     }
+    ],
+    "drift": []
+   },
+   {
+    "name": "Geelong Regional Libraries",
+    "script": "scrape_library.py",
+    "exit": 1,
+    "text": "events.grlc.vic.gov.au \u2014 2026-11-30\n  500 events, 2026-11-30 \u2192 2027-01-18 (49 days ahead)\n\nbranches \u2014 18 already a place, 1 not on file\n     9  Apollo Bay Library                             -> place 120 Apollo Bay Library\n    19  Bannockburn Library                            -> place 121 Bannockburn Library\n     3  Barwon Heads Library                           -> place 122 Barwon Heads Library\n    31  Belmont Library                                -> place 123 Belmont Library\n    71  Biyal-a Armstrong Creek Library                -> place 124 Biyal-a Armstrong Creek Li\n    37  Boronggook Drysdale Library                    -> place 125 Boronggook Drysdale Librar\n    32  Colac Library                                  -> place 126 Colac Library\n    48  Corio Library                                  -> place 127 Corio Library\n    80  Geelong Library and Heritage Centre (The Dom   -> place 128 Geelong Library and Herita\n    13  Geelong West Library                           -> place 129 Geelong West Library\n     5  Highton Library                                -> place 130 Highton Library\n    18  Lara Library                                   -> place 131 Lara Library\n    23  Leopold Library                                -> place 132 Leopold Library\n    36  Newcomb Library                                -> place 133 Newcomb Library\n    16  Ocean Grove Library                            -> place 134 Ocean Grove Library\n     4  Queenscliff Library                            -> place 135 Queenscliff Library\n    24  Torquay Library                                -> place 74 Torquay Library\n    24  Waurn Ponds Library                            -> place 136 Waurn Ponds Library\n     7  Chilwell Library                               -- NO PLACE  -38.1570878,144.3467352\n\n500 occurrences -> 256 series\n     84  weekly (3+ occurrences, every gap 7 days)\n      3  fortnightly\n    169  not proved repeating \u2014 imported as dated one-offs (235 rows)\n         of those, 24 show a 7-day gap but only twice \u2014 too few to call weekly, so they stay one-offs\n   456 grlc rows already in the database (101 recurring)\n\n64 of 500 held back \u2014 64 tagged Seniors (50 of them new this run)\n   tagged Seniors                 Thu 2026-12-03 1pm\u20132:30pm   3D Printing Basics                   Biyal-a Armstrong Cree  \n   tagged Seniors                 Fri 2026-12-18 10am\u201311:30am 3D printing basics                   Newcomb Library          x2\n   tagged Seniors                 Sat 2026-12-12 2:30pm\u20134pm   Armchair actors                      Geelong Library and He  \n   tagged Seniors                 Wed 2027-01-13 6pm\u20137:30pm   Audiobook & art                      Geelong Library and He  \n   tagged Seniors                 Tue 2026-12-08 2:30pm\u20133:30pm Cardmaking workshop                  Biyal-a Armstrong Cree  \n   tagged Seniors                 Fri 2026-12-04 10:30am\u201311:30am Chair Yoga                           Biyal-a Armstrong Cree   x2\n   tagged Seniors                 Tue 2026-12-15 11am\u20131pm     Classic movies                       Biyal-a Armstrong Cree   x2\n   tagged Seniors                 Thu 2026-12-17 6pm\u20137:30pm   Crafts & Movies                      Biyal-a Armstrong Cree  \n   tagged Seniors                 Fri 2026-12-11 10:30am\u201312pm Cricut Basics                        Biyal-a Armstrong Cree  \n   tagged Seniors                 Tue 2026-12-01 2pm\u20133pm      Embroidery Basics                    Corio Library            x4\n   tagged Seniors                 Mon 2026-11-30 11:30am\u201312:30pm Embroidery basics                    Geelong Library and He  \n   tagged Seniors                 Mon 2026-11-30 11am\u201312pm    English Conversation Club            Biyal-a Armstrong Cree   x3\n   tagged Seniors                 Wed 2026-12-09 3:45pm\u20134:45pm Festive collage workshop             Belmont Library         \n   tagged Seniors                 Thu 2026-12-03 5:30pm\u20137:30pm Justice of the Peace Document Sign   Biyal-a Armstrong Cree   x3\n   tagged Seniors                 Wed 2026-12-02 2pm\u20133:30pm   Knitting and crochet social group    Apollo Bay Library       x3\n   tagged Seniors                 Fri 2026-12-04 1pm\u20132pm      Knitting and crochet social group    Biyal-a Armstrong Cree   x3\n   tagged Seniors                 Fri 2027-01-08 3pm\u20134pm      Knitting and crochet social group    Belmont Library         \n   tagged Seniors                 Fri 2026-12-18 3pm\u20134pm      Knot Just Knitting                   Belmont Library         \n   tagged Seniors                 Thu 2026-12-10 11am\u201312pm    Let's talk scams                     Geelong Library and He  \n   tagged Seniors                 Mon 2026-11-30 11:30am\u201312:30pm Makers Room Safety Induction         Biyal-a Armstrong Cree  \n   \u2026 and 17 more series\n\n219 to import \u2014 19 recurring series, 200 one-off occurrences\n  types proposed: {'workshop': 35, '(unsorted)': 88, 'kids': 71, 'reading': 15, 'arts': 4, 'nature': 2, 'cultural': 4}\n   weekly       Mon 10:30am\u201311:30am Knitting and crochet social group      Chilwell Library           x4\n   weekly       Mon 3:30pm\u20134:30pm Artists assemble!                      Lara Library               x3\n   weekly       Mon 4pm\u20135pm      The Junior Mix                         Corio Library              x3\n   weekly       Mon 4pm\u20135pm      The Youth Mix                          Biyal-a Armstrong Creek    x3\n   weekly       Mon 4pm\u20135pm      Tween craft group                      Biyal-a Armstrong Creek    x3\n   weekly       Tue 2pm\u20133pm      Tech Help Drop In                      Leopold Library            x4\n   weekly       Tue 4pm\u20135pm      LEGO\u00c2\u00ae CLUB                            Waurn Ponds Library        x3\n   weekly       Tue 4pm\u20135pm      Play with OSMOS                        Corio Library              x3\n   weekly       Tue 4pm\u20135pm      The youth mix                          Ocean Grove Library        x3\n   weekly       Tue 4pm\u20135pm      Lego\u00c2\u00ae Club                            Colac Library              x4\n   one-off      2026-11-30 10am\u201311am    Saving Family Stories                  Leopold Library           \n   one-off      2026-11-30 10am\u201311am    Introduction to Cybersafety            Newcomb Library           \n   one-off      2027-01-18 10am\u201311am    Introduction to cybersafety            Newcomb Library           \n   one-off      2026-11-30 10:30am\u201311:30am Book Chat                              Bannockburn Library       \n   one-off      2026-11-30 10:30am\u201311:30am Book Chat                              Newcomb Library           \n   one-off      2026-11-30 10:30am\u201311am Toddler Time                           Geelong West Library      \n   one-off      2026-12-07 10:30am\u201311am Toddler Time                           Geelong West Library      \n   one-off      2026-11-30 10:30am\u201311am Toddler time                           Geelong Library and Heri  \n   one-off      2026-12-07 10:30am\u201311am Toddler time                           Geelong Library and Heri  \n   one-off      2026-11-30 10:30am\u201311:15am Preschool story time                   Torquay Library           \n   \u2026 and 199 more\n\n18 recurring row(s) the feed no longer carries:\n    268  Read and Roar (Blocks 1-8)                     weekly from 2026-09-01\n    341  Code Club                                      weekly from 2026-09-03\n    239  Library Play Time                              weekly from 2026-08-31\n   1176  Footprints on Country                          weekly from 2026-09-07\n   1461  Tech Help - Digital Basics                     weekly from 2026-09-15\n   1181  Footprints on Country                          weekly from 2026-09-10\n   1184  Footprints on Country                          weekly from 2026-09-13\n   1183  Footprints on Country                          weekly from 2026-09-12\n    234  LEGO\u00ae CLUB                                     weekly from 2026-08-31\n    262  The Youth Mix                                  weekly from 2026-09-01\n    266  LEGO\u00ae CLUB                                     weekly from 2026-09-01\n    292  Purl Jam Knitting Circle                       weekly from 2026-09-02\n   --expire stands these down (recurrence -> none; nothing deleted)\nrefusing to write: 1 branch(es) have no place row (Chilwell Library). Their events would be unplaceable. Create the places first \u2014 the GEO above is the coordinate.",
+    "ok": false,
+    "ran": true,
+    "occurrences": 500,
+    "series": 256,
+    "weekly": 84,
+    "added": 0,
+    "stopped": 18,
+    "held_back": 64,
+    "drift": [],
+    "sources": [
+     {
+      "name": "events.grlc.vic.gov.au",
+      "how": "one iCal feed (500 occurrences -> 256 series)",
+      "hint": "the feed returns at most 500 items \u2014 about 21 days. No parameter widens it; only Communico API credentials would.",
+      "state": "read",
+      "via": [
+       "Communico"
+      ],
+      "own": false,
+      "new": 0,
+      "dupe": 0
+     }
+    ]
+   },
+   {
+    "name": "Visit Geelong & The Bellarine",
+    "script": "scrape_vgb.py",
+    "exit": 0,
+    "text": "reading the products_default_events index at visitgeelongbellarine.com.au \u2026\n  106 What's On products -> 106 with a date ahead\nreading 106 product page(s) for the venue \u2026\n\nsource visitgeelongbellarine.com.au \u2014 106 products, 106 dated, 5 new, 10 already held\n  every row lands UNPUBLISHED \u2014 release them in /admin\n\nNEW \u2014 5\n  2026-12-25             community  Christmas Day Lunch at Clyde Park            Bannockburn       11am\n  2027-01-23\u20132027-01-24  unsorted   Ozact's Macbeth at Geelong Botanic Gardens   East Geelong      4pm\n  2027-03-05             unsorted   Paul Lewis performs Beethoven's Emperor      Geelong           7:30pm\n  2027-03-18             community  MF&WF - Rec on the Coast: At The Heads x T   Barwon Heads      5pm\n  2027-04-16             unsorted   Ravel and Debussy - Melbourne Symphony Orc   Geelong           7:30pm\n\nVENUES \u2014 74 distinct, 48 of 106 products linked to a place, 1 with no venue on the page\n\nVENUES WITH NO PLACES ROW \u2014 47\n  Each one needs a `places` row built and geocoded BY HAND before its events can be pinned. The address is what the page prints; the coordinate is in each event's source_note.\n  13th Beach Golf Links                            1732 Barwon Heads Road, Connewarre\n  360Q                                             2 Wharf Street East, Queenscliff\n  Adventure Park                                   1249 Bellarine Highway, Wallington\n  All Saints Anglican Church                       113 Noble Street, Newtown\n  At The Heads                                     1a Jetty Road, Barwon Heads\n  Avalon Airport                                   156 Pousties Road, Avalon\n  Basilica of St Mary of the Angels                136 Yarra Street, Geelong\n  Beckley Park Centre                              41 Broderick Road, Corio\n  Bellarine Estate                                 2270 Portarlington Road, Bellarine\n  Bellarine Estate Winery and Brewery              2270 Portarlington Road, Bellarine\n  Centrepoint Arcade                               132 Little Malop Street, Geelong\n  Clyde Park                                       2490 Midland Highway, Bannockburn\n  Coastal Glamp at Bellarine Estate winery         2270 Portarlington Road, Bellarine\n  Costa Hall: Deakin University                    1 Gheringhap St, Geelong\n  Crowne Plaza Geelong                             33 Smythe Street, Geelong\n  Drysdale Community Hub                           21-27 Eversley St, Drysdale\n  Freckleberry Chocolate Factory                   1 Baxter Rd, North Geelong\n  Geelong Racecourse                               99 Breakwater Road, Breakwater\n  Golden Plains Farmers' Market                    Corner High and Milton Streets - The Bannockburn Heart, Bannockburn\n  Golden Plains Twilight Market                    High/Milton and Byron Streets, Bannockburn\n  Hazy Tales Art Studio                            10-16 Mayall Way, Drysdale\n  Here and Now Lounge                              97-99 Ryrie Street, Geelong\n  Jack Rabbit Vineyard                             85 McAdams Lane, Bellarine\n  Johnston Park                                    24-28 Gheringhap St, Geelong\n  Johnstone Park Geelong                           24-28 Gheringhap Street, Geelong\n  Lancemore Mansion Hotel Werribee Park            Escarpment Road, Werribee South\n  Lara RSL grounds                                 2 Rennie Street, Lara\n  Lon Retreat                                      25 Gill Road, Point Lonsdale\n  Mount Duneed Estate                              65 Pettavel Road, Waurn Ponds\n  National Wool Museum                             26 Moorabool Street, Geelong\n  Ocean View Estates                               145 Coatsworth Road, Portarlington\n  Portarlington Township                           Newcombe Street, Portarlington\n  Rosana Bistro and Bar                            22 Synnot Street, Werribee\n  Royal Geelong Yacht Club and Geelong Waterfron   25 Eastern Beach Road, Geelong\n  Rydges Geelong                                   89 Gheringhap Street, Geelong\n  Searoad Ferries                                  1 Wharf Street East, Queenscliff\n  Shadowfax Winery                                 South Drive, Werribee South\n  Shelford Recreation Reserve                      1 The Parade Road, Shelford\n  The Bellarine Railway                            20 Symonds Street, Queenscliff\n  The Leopold Sporties Club                        135 Kensington Rd, Leopold\n  Various venues on the Bellarine Peninsula        Bellarine, Bellarine\n  Village Cinemas                                  194-200 Ryrie St, Geelong\n  W. H Little Reserve                              67-109 Newcombe Street, Portarlington\n  Werribee Park                                    Main Drive, Werribee South\n  Werribee Park Historic Mansion                   K Road, Werribee South\n  Werribee Racecourse                              Ballan Road Service Road, Werribee\n  Wyndham Cultural Centre                          177 Watton Street, Werribee\n\nNO VENUE ON THE PAGE \u2014 1\n  Festival of Glass Treasure Hunt\n\nDATE MOVED since we imported it \u2014 23\n    2549  Stillness: a new exhibition by Lauren La   2026-11-16 -> 2026-11-30\n    2553  Swamp Monsters: Vipoo Srivilasa            2026-11-16 -> 2026-11-30\n    2499  Play                                       2026-11-09 -> 2026-11-30\n    2417  Silks, Studs and Stories: Briseis, St Al   2026-11-05 -> 2026-12-03\n     820  GENERATIONS: Cats Fans. Then, Now, Alway   2026-09-03 -> 2026-12-03\n    2500  The Orchard Series                         2026-11-13 -> 2026-12-04\n    1815  Adventure Park's Christmas Festival of L   2026-11-21 -> 2026-12-04\n     823  Friday Nights at Shadowfax                 2026-09-04 -> 2026-12-04\n     825  What was that! - Night theatre at Werrib   2026-09-04 -> 2026-12-04\n    2452  Summer Live Music at Sailors' Rest         2026-11-07 -> 2026-12-05\n     828  Beckley Park Market                        2026-09-05 -> 2026-12-05\n     830  Resin and Sip Class at Bellarine Estate    2026-09-05 -> 2026-12-05\n    1750  Now That's Improv                          2026-10-11 -> 2026-12-06\n     837  High Tea on the High Seas - Queenscliff    2026-09-06 -> 2026-12-06\n     824  Clay and Cocktails - Social Ceramics       2026-09-04 -> 2026-12-18\n    1645  Creative Geelong Monthly Maker Markets     2026-10-19 -> 2026-12-19\n     831  Swan Bay Express Train Rides               2026-09-06 -> 2026-12-27\n    2380  Portarlington Market                       2026-11-22 -> 2026-12-27\n     921  Super Saturday on the Coast                2027-01-09 -> 2027-01-02\n    2392  Yoga in the Vines at Jack Rabbit Vineyar   2026-11-28 -> 2027-01-16\n     923  Festival of Sails 2027                     2027-01-23 -> 2027-01-22\n     829  Golden Plains Farmers' Market              2026-09-05 -> 2027-02-06\n     853  Wyndham Makers And Farmers Market          2026-09-20 -> 2027-02-21\n\nSAME NAME already in the database \u2014 10, skipped\n     166  Geelong City Market\n     165  South Geelong Farmers Market\n    2278  Spilt Milk - Geelong\n      37  Portarlington Mussel Festival\n    1314  Footlight Productions Presents Annie\n    1315  Cirque Nouvelle\n    1323  Randy Feltface - Gimmick\n      43  Bellarine Agricultural Show\n    1334  The Princess Proms Concert\n      41  National Celtic Folk Festival\n\nTOWNS suburbOf() DOES NOT KNOW \u2014 1, on 1 row(s)\n  Avalon\n  Those rows reach no filter and no town page. Add them to SUBURBS in public/notice-vocab.js, or fold them into an existing town.\nadded event 2647 (unpublished): Christmas Day Lunch at Clyde Park\nadded event 2648 (unpublished): Ozact's Macbeth at Geelong Botanic Gardens\nadded event 2649 (unpublished): Paul Lewis performs Beethoven's Emperor\nadded event 2650 (unpublished): MF&WF - Rec on the Coast: At The Heads x The Recreation\nadded event 2651 (unpublished): Ravel and Debussy - Melbourne Symphony Orchestra 2027\n\n5 added, none of them on the site. Release them at /admin -> Automations -> Review.",
+    "ok": true,
+    "ran": true,
+    "products": 106,
+    "added": 5,
+    "venues": 74,
+    "linked": 48,
+    "drift": [],
+    "sources": [
+     {
+      "name": "visitgeelongbellarine.com.au",
+      "how": "Algolia index (106 What's On products, 48 linked to a place)",
+      "hint": "47 venue(s) it names have no places row, so those events cannot be pinned \u2014 the run lists them with their addresses",
+      "state": "read",
+      "via": [
+       "Algolia"
+      ],
+      "own": false,
+      "new": 5,
+      "dupe": 0
+     }
+    ]
+   },
+   {
+    "name": "Parks Victoria notices",
+    "script": "scrape_parks.py",
+    "exit": 0,
+    "text": "source parks.vic.gov.au \u2014 13 of 13 parks read, 8 notices, 3 new, 2 ended, 1 attached to a listing, 7 unattached\nNOTICES\n      barwon-bluff-marine-sanctuary | - | Cliff Stability Hazards - Barwon Bluff | site: Barwon Bluff Marine Sanctuary | until - | -> a564 Barwon Bluff Marine Sanctuary\n      great-otway-national-park | warning | Wye Road Closure | site: Great Otway National Park | until - | -> \u2014\n      werribee-gorge-state-park | warning | Centenary Walk Closed Beyond Junction Pool | site: Centenary Walk | until - | -> \u2014\n  NEW werribee-gorge-state-park | warning | Werribee gorge circuit walk closed | site: Werribee Gorge Circuit Walk | until - | -> \u2014\n      werribee-park | warning | Wyndham Carols by Candlelight \u2013 Saturday 12 December | site: Notices Affecting Multiple Sites | until - | -> \u2014\n  NEW you-yangs-regional-park | warning | Full MTB trail network closure | site: Notices Affecting Multiple Sites | until - | -> \u2014\n  NEW you-yangs-regional-park | warning | Great Circle Drive- Road Closure | site: You Yangs Regional Park | until - | -> \u2014\n      you-yangs-regional-park | warning | Track 6 - Lactic Acid - Closed for repairs | site: Stockyards - Track 06 - Lactic Acid | until - | -> \u2014\nENDED \u2014 2 no longer on a page that was read\n  barwon-bluff-marine-sanctuary | Cliff Stability Hazards - Barwon Bluff | first seen 2026-09-08\n  great-otway-national-park | Triplet Falls Repair Works | first seen 2026-11-23\nUNATTACHED \u2014 7 name no listing (park-wide, or no row by that name)\n  great-otway-national-park | site: Great Otway National Park | Wye Road Closure\n  you-yangs-regional-park | site: Notices Affecting Multiple Sites | Full MTB trail network closure\n  you-yangs-regional-park | site: Stockyards - Track 06 - Lactic Acid | Track 6 - Lactic Acid - Closed for repairs\n  you-yangs-regional-park | site: You Yangs Regional Park | Great Circle Drive- Road Closure\n  werribee-gorge-state-park | site: Centenary Walk | Centenary Walk Closed Beyond Junction Pool\n  werribee-gorge-state-park | site: Werribee Gorge Circuit Walk | Werribee gorge circuit walk closed\n  werribee-park | site: Notices Affecting Multiple Sites | Wyndham Carols by Candlelight \u2013 Saturday 12 December\nwrote 3 new, refreshed 5, ended 2, revived 1",
+    "ok": true,
+    "ran": true,
+    "notices": 8,
+    "added": 3,
+    "ended": 2,
+    "drift": [],
+    "sources": [
+     {
+      "name": "parks.vic.gov.au",
+      "how": "13 park pages (8 notices, 3 new)",
+      "hint": "7 notice(s) attach to no listing \u2014 park-wide, or no row by that name; the run lists them",
+      "state": "read",
+      "via": [
+       "park pages"
+      ],
+      "own": false,
+      "new": 3,
+      "dupe": 0
+     }
+    ]
+   },
+   {
+    "name": "Operator booking calendars",
+    "script": "scrape_fareharbor.py",
+    "exit": 0,
+    "text": "source portphillipferries.com.au \u2014 6 items listed, 0 dated, 0 new, 0 already held, 18 items not listed\n   NOT LISTED \u2014 85727 Docklands to Portarlington                        32 dates, next 2026-11-30\n   NOT LISTED \u2014 85728 Portarlington to Docklands                        32 dates, next 2026-11-30\n   NOT LISTED \u2014 173011 Gift Cards                                        32 dates, next 2026-11-30\n   NOT LISTED \u2014 192961 Geelong to Docklands                              19 dates, next 2026-12-05\n   NOT LISTED \u2014 192962 Docklands to Geelong                              19 dates, next 2026-12-05\n   NOT LISTED \u2014 337605 Portarlington Summer Cruises                       3 dates, next 2026-12-26\n   NOT LISTED \u2014 338048 Geelong Summer Cruises                             2 dates, next 2026-12-26\n   NOT LISTED \u2014 366691 A Grand Day Out                                   23 dates, next 2026-12-02\n   NOT LISTED \u2014 384333 Geelong to Portarlington                          19 dates, next 2026-12-05\n   NOT LISTED \u2014 384334 Portarlington to Geelong                          19 dates, next 2026-12-05\n   NOT LISTED \u2014 395722 National Wool Museum Package                      20 dates, next 2026-12-05\n   NOT LISTED \u2014 444549 Return Ferry + Geelong Gallery Package            17 dates, next 2026-12-05\n   NOT LISTED \u2014 538434 Port Phillip Bay Cruises                           5 dates, next 2026-12-01\n   NOT LISTED \u2014 580980 Retro Entertainment Cruises                        1 dates, next 2026-12-10\n   NOT LISTED \u2014 583166 PortPlus Membership                               32 dates, next 2026-11-30\n   NOT LISTED \u2014 589690 Port Phillip Bay Scenic Cruise with Brunch and     5 dates, next 2026-12-01\n   NOT LISTED \u2014 656162 One Way Ferry + Geelong Gallery Package           17 dates, next 2026-12-05\n   NOT LISTED \u2014 676826 Q Train Package: Return Trip - Docklands to Po    18 dates, next 2026-11-30\n   RUNS MOST DAYS \u2014 608094 Port to Plate Mussel Experience               24 dates 2026-12-02 to 2026-12-31; a standing offer, not an occasion \u2014 it belongs in activities\n   RUNS MOST DAYS \u2014 725256 Taste the Bellarine Experience                25 dates 2026-12-02 to 2026-12-31; a standing offer, not an occasion \u2014 it belongs in activities\n   nothing published yet \u2014 756421 Port Phillip Fish Club\n   nothing published yet \u2014 761973 Whisky by the Bay\n   nothing published yet \u2014 757104 Fashions on the Ferry\n   nothing published yet \u2014 739821 Junior Captain Adventure Cruise\n0 new row(s)",
+    "ok": true,
+    "ran": true,
+    "added": 0,
+    "drift": [],
+    "sources": [
+     {
+      "name": "portphillipferries.com.au",
+      "how": "6 items watched (0 dated, 0 new)",
+      "hint": "18 item(s) on this operator are not listed \u2014 the run names them with their next date, which is how a new one gets noticed",
+      "state": "nothing",
+      "via": [
+       "FareHarbor"
+      ],
+      "own": false,
+      "new": 0,
+      "dupe": 0
+     }
+    ]
+   },
+   {
+    "name": "Watched pages",
+    "script": "watch_pages.py",
+    "exit": 0,
+    "text": "watch parkconnect-junior-ranger \u2014 quiet since 2026-11-26 (Parks Victoria \u2014 Junior Rangers)\nwatch parkconnect-find-activities \u2014 quiet since 2026-11-26 (Parks Victoria \u2014 Find activities)\nwatch ppf-fish-club \u2014 CHANGED (Port Phillip Fish Club) https://www.portphillipferries.com.au/portarlington-bellarine/port-phillip-fish-club/\nwatch \u2014 3 page(s), 1 changed, 0 did not answer",
+    "ok": true,
+    "ran": true,
+    "added": 0,
+    "drift": [],
+    "sources": [
+     {
+      "name": "parkconnect-junior-ranger",
+      "how": "quiet since 2026-11-26 (Parks Victoria \u2014 Junior Rangers)",
+      "hint": null,
+      "state": "read",
+      "via": [
+       "page watch"
+      ],
+      "own": false,
+      "new": 0,
+      "dupe": 0
+     },
+     {
+      "name": "parkconnect-find-activities",
+      "how": "quiet since 2026-11-26 (Parks Victoria \u2014 Find activities)",
+      "hint": null,
+      "state": "read",
+      "via": [
+       "page watch"
+      ],
+      "own": false,
+      "new": 0,
+      "dupe": 0
+     },
+     {
+      "name": "ppf-fish-club",
+      "how": "CHANGED (Port Phillip Fish Club) https://www.portphillipferries.com.au/portarlington-bellarine/port-phillip-fish-club/",
+      "hint": null,
+      "state": "manual",
+      "via": [
+       "page watch"
+      ],
+      "own": false,
+      "new": 0,
+      "dupe": 0
+     }
+    ]
+   }
+  ],
+  "ok": false,
+  "needs_you": 6
+ },
+ {
   "recorded_at": "2026-11-26T04:06:53Z",
   "run_id": "45749796467",
   "run_number": "36",
@@ -46721,822 +48277,6 @@
       "dupe": 0
      }
     ]
-   }
-  ],
-  "ok": true,
-  "needs_you": 2
- },
- {
-  "recorded_at": "2026-08-30T23:51:33Z",
-  "run_id": "33341999937",
-  "run_number": "7",
-  "trigger": "schedule",
-  "url": "https://github.com/Scott-Designed/whattodo/actions/runs/33341999937",
-  "steps": [
-   {
-    "name": "Surf Coast events calendar",
-    "script": "scrape_events.py",
-    "exit": 0,
-    "text": "reading https://www.surfcoastevents.com.au/wp-json/tribe/events/v1/events \u2026\n  106 listings -> 48 series in the next 270 days\n\nsurfcoastevents.com.au \u2014 2026-08-30\n  106 listings, 48 distinct series, 694 events already in the database\n\nNEW \u2014 0\n\nDATE MOVED since we imported it \u2014 2\n      84  Parkrun \u2013 every Saturday                   2026-08-29 -> 2026-09-05  (VERIFIED, left alone)\n      86  Trebeck Reserve Parkrun \u2013 every Saturday   2026-08-29 -> 2026-09-05  (VERIFIED, left alone)\n\nSAME NAME already in the database \u2014 3, skipped\n      34  Cadel Evans Great Ocean Road Race\n      25  Great Ocean Road Running Festival\n      36  Surf Coast Century\n\n0 added unverified. Review: python3 scripts/sync.py pending",
-    "ok": true,
-    "ran": true,
-    "listings": 106,
-    "series": 48,
-    "new": 0,
-    "clashes": 3,
-    "added": 0,
-    "moved": 0,
-    "drift": [
-     {
-      "id": 84,
-      "name": "Parkrun \u2013 every Saturday",
-      "from": "2026-08-29",
-      "to": "2026-09-05",
-      "locked": true
-     },
-     {
-      "id": 86,
-      "name": "Trebeck Reserve Parkrun \u2013 every Saturday",
-      "from": "2026-08-29",
-      "to": "2026-09-05",
-      "locked": true
-     }
-    ],
-    "sources": [
-     {
-      "name": "surfcoastevents.com.au",
-      "how": "WordPress JSON API (106 listings \u2192 48 series)",
-      "hint": null,
-      "state": "read",
-      "via": [
-       "The Events Calendar"
-      ],
-      "own": false,
-      "new": 0,
-      "dupe": 3
-     }
-    ]
-   },
-   {
-    "name": "Venue ticketing pages",
-    "script": "scrape_venues.py",
-    "exit": 0,
-    "text": "venue feeds \u2014 2026-08-30\n  140 venues, 68 with somewhere to look\n\n  70D The Terrace \u2014 nothing machine-readable [homepage; no gig page found]\n\n  Aireys Pub \u2014 nothing machine-readable [homepage; no gig page found]\n\n  Apollo Bay Hotel \u2014 nothing machine-readable [homepage; no gig page found]\n\n  Apollo Bay Library \u2014 TryBooking (1 gigs from 1 of 1 links) [found at / \u2014 set events_url to lock it in]\n\n  Bannockburn Library \u2014 TryBooking (1 gigs from 1 of 1 links) [found at / \u2014 set events_url to lock it in]\n\n  Barwon Club Hotel \u2014 Oztix (10 gigs from 10 of 10 links) [found at / \u2014 set events_url to lock it in]\n\n  Barwon Heads Hotel \u2014 own listing (13 gigs); Oztix (12 gigs from 12 of 12 links)\n     2027-02-18  Osees                                          already there as 149\n\n  Barwon Heads Library \u2014 TryBooking (1 gigs from 1 of 1 links) [found at / \u2014 set events_url to lock it in]\n\n  Bellarine Catchment Network \u2014 schema.org on the page (8); Humanitix (20 gigs from 80 of 95 links)\n\n  Bellarine Estate Winery \u2014 Eventbrite (1) \u2014 needs an organiser page, or a person [found at / \u2014 set events_url to lock it in]\n\n  Bellbrae Estate \u2014 nothing machine-readable [homepage; no gig page found]\n\n  Bells Beach Brewing \u2014 nothing machine-readable [homepage; no gig page found]\n\n  Belmont Library \u2014 TryBooking (1 gigs from 1 of 1 links) [found at / \u2014 set events_url to lock it in]\n\n  Bird Rock \u2014 nothing machine-readable [found at / \u2014 set events_url to lock it in]\n\n  Biyal-a Armstrong Creek Library \u2014 TryBooking (1 gigs from 1 of 1 links) [found at / \u2014 set events_url to lock it in]\n\n  Blackmans Brewery \u2014 schema.org on the page (2); Humanitix (14 gigs from 75 of 75 links)\n\n  Bomboras \u2014 nothing machine-readable [homepage; no gig page found]\n\n  Boronggook Drysdale Library \u2014 TryBooking (1 gigs from 1 of 1 links) [found at / \u2014 set events_url to lock it in]\n\n  Church Geelong \u2014 nothing machine-readable\n\n  Colac Library \u2014 TryBooking (1 gigs from 1 of 1 links) [found at / \u2014 set events_url to lock it in]\n\n  Corio Library \u2014 TryBooking (1 gigs from 1 of 1 links) [found at / \u2014 set events_url to lock it in]\n\n  Creative Geelong Makers Hub \u2014 Eventbrite API (12)\n     2026-09-03  Still life drawing session                     NEW  [high  verified]\n     2026-09-12  Soul Connections - A Soul-led Art Workshop     NEW  [high  verified]\n     2026-09-17  LIFE DRAWING - September                       NEW  [high  verified]\n     2026-09-19  Saturday Markets at Creative Geelong           NEW  [high  verified]\n     2026-09-26  LIFE DRAWING - September - Saturday session    NEW  [high  verified]\n     2026-10-15  LIFE DRAWING - October                         NEW  [high  verified]\n     2026-10-17  Saturday Markets at Creative Geelong           already there as another venue in this run\n     2026-10-24  Eco-resin (non toxic) workshop with Alvie, F   NEW  [high  verified]\n     2026-10-24  Jewellery  Workshop                            already there as another venue in this run\n     2026-10-31  LIFE DRAWING - October- Saturday session       NEW  [high  verified]\n     2026-11-21  Saturday Markets at Creative Geelong           already there as another venue in this run\n     2026-12-19  Saturday Markets at Creative Geelong           already there as another venue in this run\n\n  Cuda Bar \u2014 site did not respond\n\n  Elephant & Castle Hotel \u2014 TryBooking (1 gigs from 1 of 1 links) [found at /events \u2014 set events_url to lock it in]\n\n  Flying Brick Cider Co \u2014 nothing machine-readable [homepage; no gig page found]\n\n  Forrest Mountain Bike and Cycling Club \u2014 nothing machine-readable [homepage; no gig page found]\n\n  Gather \u2014 robots.txt asks us not to read it\n\n  Geelong Library and Heritage Centre (The Dome) \u2014 TryBooking (1 gigs from 1 of 1 links) [found at / \u2014 set events_url to lock it in]\n\n  Geelong West Library \u2014 TryBooking (1 gigs from 1 of 1 links) [found at / \u2014 set events_url to lock it in]\n\n  Grand Hotel Portarlington \u2014 nothing machine-readable [homepage; no gig page found]\n\n  Great Ocean Road Brewhouse \u2014 nothing machine-readable [homepage; no gig page found]\n\n  Highton Library \u2014 TryBooking (1 gigs from 1 of 1 links) [found at / \u2014 set events_url to lock it in]\n\n  Jan Juc Surf Life Saving Club \u2014 nothing machine-readable [homepage; no gig page found]\n\n  Kardinia Park Precinct \u2014 robots.txt asks us not to read it\n\n  Lambys Tavern \u2014 nothing machine-readable [homepage; no gig page found]\n\n  Lara Library \u2014 TryBooking (1 gigs from 1 of 1 links) [found at / \u2014 set events_url to lock it in]\n\n  Last One Inn \u2014 nothing machine-readable [homepage; no gig page found]\n\n  Leopold Library \u2014 TryBooking (1 gigs from 1 of 1 links) [found at / \u2014 set events_url to lock it in]\n\n  Little Creatures Brewery \u2014 nothing machine-readable [homepage; no gig page found]\n\n  Lorne Hotel \u2014 nothing machine-readable [homepage; no gig page found]\n\n  Mt Rothwell Safe Haven \u2014 Eventbrite API (6)\n     2026-09-12  Into the Woodlands X Creatures of the Night    NEW  [high  verified]\n     2026-09-26  Creatures of the Night Spotlight Tour          NEW  [high  verified]\n     2026-09-27  Into the Woodlands Birdwatching Tour           NEW  [high  verified]\n     2026-10-10  Into the Woodlands X Creatures of the Night    already there as another venue in this run\n     2026-10-18  Into the Woodlands Birdwatching Tour           already there as another venue in this run\n     2026-10-31  Spooky Creatures of the Night Spotlight Tour   NEW  [high  verified]\n\n  National Hotel \u2014 nothing machine-readable [homepage; no gig page found]\n\n  Newcomb Library \u2014 TryBooking (1 gigs from 1 of 1 links) [found at / \u2014 set events_url to lock it in]\n\n  Ocean Grove Library \u2014 TryBooking (1 gigs from 1 of 1 links) [found at / \u2014 set events_url to lock it in]\n\n  Oneday Estate \u2014 Humanitix (3 gigs from 3 of 3 links) [found at /events \u2014 set events_url to lock it in]\n\n  Patagonia Torquay \u2014 nothing machine-readable\n\n  Piano Bar Geelong \u2014 nothing machine-readable [homepage; no gig page found]\n\n  Provenance Wines \u2014 nothing machine-readable [homepage; no gig page found]\n\n  Queenscliff Brewhouse \u2014 nothing machine-readable [homepage; no gig page found]\n\n  Queenscliff Library \u2014 TryBooking (1 gigs from 1 of 1 links) [found at / \u2014 set events_url to lock it in]\n\n  Queenscliff Railway Station \u2014 site did not respond\n\n  Queenscliff Town Hall \u2014 robots.txt asks us not to read it\n\n  Saints and Sailors \u2014 nothing machine-readable [homepage; no gig page found]\n\n  Surf Coast Environment Group \u2014 schema.org on the page (3); Humanitix (11 gigs from 65 of 65 links)\n\n  Surf Coast Mountain Bike Club \u2014 nothing machine-readable [homepage; no gig page found]\n\n  Surf Coast Shire Offices \u2014 nothing machine-readable [homepage; no gig page found]\n\n  The 18th Amendment Bar \u2014 nothing machine-readable [found at / \u2014 set events_url to lock it in]\n\n  The Book Club Social \u2014 schema.org on the page (2); Humanitix (15 gigs from 71 of 71 links)\n       venue: \"Hosted on Humanitix\" is not a place\n       venue: \"Hosted on Humanitix\" is not a place\n       venue: \"Hosted on Humanitix\" is not a place\n\n  The Sewing Collective \u2014 nothing machine-readable [homepage; no gig page found]\n\n  The Sound Doctor \u2014 schema.org on the page (4); Humanitix (16 gigs from 78 of 78 links)\n     2026-09-25  The Lazy Eyes                                  already there as 81\n     2026-10-30  Queenie                                        already there as 71\n     2026-10-31  Telenova                                       already there as 78\n     2026-11-01  Budjerah - The Gentleman Tour                  already there as 58\n\n  The Whiskery \u2014 site did not respond\n\n  The Wool Exchange Entertainment Complex \u2014 nothing machine-readable [found at / \u2014 set events_url to lock it in]\n\n  Torquay Bowls Club \u2014 Eventbrite API (1)\n     2026-09-12  SARGENT BAKER w/ THE SPIT, LIZARD LOUNGE + S   NEW  [high  verified]\n\n  Torquay Hotel \u2014 own listing (14 gigs over 2 pages); Oztix (13 gigs from 13 of 13 links)\n     2026-09-12  Nektar Records feat. franck (UK)               already there as 32\n\n  Waurn Ponds Library \u2014 TryBooking (1 gigs from 1 of 1 links) [found at / \u2014 set events_url to lock it in]\n\n  Western Heights College Library \u2014 TryBooking (1 gigs from 1 of 1 links) [found at / \u2014 set events_url to lock it in]\n\n  Workers Club Geelong \u2014 nothing machine-readable [found at / \u2014 set events_url to lock it in]\n\n  You Yangs Mountain Bike Club \u2014 site did not respond\n\n13 new, 12 already in the database, 37 venue(s) with nothing readable\nadded event 715: Still life drawing session\nadded event 716: Soul Connections - A Soul-led Art Workshop\nadded event 717: LIFE DRAWING - September\nadded event 718: Saturday Markets at Creative Geelong\nadded event 719: LIFE DRAWING - September - Saturday session\nadded event 720: LIFE DRAWING - October\nadded event 721: Eco-resin (non toxic) workshop with Alvie, From Star &Stone Studio.\nadded event 722: LIFE DRAWING - October- Saturday session\nadded event 723: Into the Woodlands X Creatures of the Night\nadded event 724: Creatures of the Night Spotlight Tour\nadded event 725: Into the Woodlands Birdwatching Tour\nadded event 726: Spooky Creatures of the Night Spotlight Tour\nadded event 727: SARGENT BAKER w/ THE SPIT, LIZARD LOUNGE + SAM SHALLUE\n\n13 added \u2014 13 auto-verified, 0 waiting for you at /admin",
-    "ok": true,
-    "ran": true,
-    "venues": 140,
-    "readable": 68,
-    "new": 13,
-    "dupes": 12,
-    "rooms": null,
-    "added": 13,
-    "sources": [
-     {
-      "name": "70D The Terrace",
-      "how": "nothing machine-readable",
-      "hint": "homepage; no gig page found",
-      "state": "nothing",
-      "via": [],
-      "own": false,
-      "new": 0,
-      "dupe": 0
-     },
-     {
-      "name": "Aireys Pub",
-      "how": "nothing machine-readable",
-      "hint": "homepage; no gig page found",
-      "state": "nothing",
-      "via": [],
-      "own": false,
-      "new": 0,
-      "dupe": 0
-     },
-     {
-      "name": "Apollo Bay Hotel",
-      "how": "nothing machine-readable",
-      "hint": "homepage; no gig page found",
-      "state": "nothing",
-      "via": [],
-      "own": false,
-      "new": 0,
-      "dupe": 0
-     },
-     {
-      "name": "Apollo Bay Library",
-      "how": "TryBooking (1 gigs from 1 of 1 links)",
-      "hint": "found at / \u2014 set events_url to lock it in",
-      "state": "read",
-      "via": [
-       "TryBooking"
-      ],
-      "own": false,
-      "new": 0,
-      "dupe": 0
-     },
-     {
-      "name": "Bannockburn Library",
-      "how": "TryBooking (1 gigs from 1 of 1 links)",
-      "hint": "found at / \u2014 set events_url to lock it in",
-      "state": "read",
-      "via": [
-       "TryBooking"
-      ],
-      "own": false,
-      "new": 0,
-      "dupe": 0
-     },
-     {
-      "name": "Barwon Club Hotel",
-      "how": "Oztix (10 gigs from 10 of 10 links)",
-      "hint": "found at / \u2014 set events_url to lock it in",
-      "state": "read",
-      "via": [
-       "Oztix"
-      ],
-      "own": false,
-      "new": 0,
-      "dupe": 0
-     },
-     {
-      "name": "Barwon Heads Hotel",
-      "how": "own listing (13 gigs); Oztix (12 gigs from 12 of 12 links)",
-      "hint": null,
-      "state": "read",
-      "via": [
-       "Oztix"
-      ],
-      "own": true,
-      "new": 0,
-      "dupe": 1
-     },
-     {
-      "name": "Barwon Heads Library",
-      "how": "TryBooking (1 gigs from 1 of 1 links)",
-      "hint": "found at / \u2014 set events_url to lock it in",
-      "state": "read",
-      "via": [
-       "TryBooking"
-      ],
-      "own": false,
-      "new": 0,
-      "dupe": 0
-     },
-     {
-      "name": "Bellarine Catchment Network",
-      "how": "schema.org on the page (8); Humanitix (20 gigs from 80 of 95 links)",
-      "hint": null,
-      "state": "read",
-      "via": [
-       "Humanitix"
-      ],
-      "own": false,
-      "new": 0,
-      "dupe": 0
-     },
-     {
-      "name": "Bellarine Estate Winery",
-      "how": "Eventbrite (1) \u2014 needs an organiser page, or a person",
-      "hint": "found at / \u2014 set events_url to lock it in",
-      "state": "read",
-      "via": [
-       "Eventbrite"
-      ],
-      "own": false,
-      "new": 0,
-      "dupe": 0
-     },
-     {
-      "name": "Bellbrae Estate",
-      "how": "nothing machine-readable",
-      "hint": "homepage; no gig page found",
-      "state": "nothing",
-      "via": [],
-      "own": false,
-      "new": 0,
-      "dupe": 0
-     },
-     {
-      "name": "Bells Beach Brewing",
-      "how": "nothing machine-readable",
-      "hint": "homepage; no gig page found",
-      "state": "nothing",
-      "via": [],
-      "own": false,
-      "new": 0,
-      "dupe": 0
-     },
-     {
-      "name": "Belmont Library",
-      "how": "TryBooking (1 gigs from 1 of 1 links)",
-      "hint": "found at / \u2014 set events_url to lock it in",
-      "state": "read",
-      "via": [
-       "TryBooking"
-      ],
-      "own": false,
-      "new": 0,
-      "dupe": 0
-     },
-     {
-      "name": "Bird Rock",
-      "how": "nothing machine-readable",
-      "hint": "found at / \u2014 set events_url to lock it in",
-      "state": "nothing",
-      "via": [],
-      "own": false,
-      "new": 0,
-      "dupe": 0
-     },
-     {
-      "name": "Biyal-a Armstrong Creek Library",
-      "how": "TryBooking (1 gigs from 1 of 1 links)",
-      "hint": "found at / \u2014 set events_url to lock it in",
-      "state": "read",
-      "via": [
-       "TryBooking"
-      ],
-      "own": false,
-      "new": 0,
-      "dupe": 0
-     },
-     {
-      "name": "Blackmans Brewery",
-      "how": "schema.org on the page (2); Humanitix (14 gigs from 75 of 75 links)",
-      "hint": null,
-      "state": "read",
-      "via": [
-       "Humanitix"
-      ],
-      "own": false,
-      "new": 0,
-      "dupe": 0
-     },
-     {
-      "name": "Bomboras",
-      "how": "nothing machine-readable",
-      "hint": "homepage; no gig page found",
-      "state": "nothing",
-      "via": [],
-      "own": false,
-      "new": 0,
-      "dupe": 0
-     },
-     {
-      "name": "Boronggook Drysdale Library",
-      "how": "TryBooking (1 gigs from 1 of 1 links)",
-      "hint": "found at / \u2014 set events_url to lock it in",
-      "state": "read",
-      "via": [
-       "TryBooking"
-      ],
-      "own": false,
-      "new": 0,
-      "dupe": 0
-     },
-     {
-      "name": "Church Geelong",
-      "how": "nothing machine-readable",
-      "hint": null,
-      "state": "nothing",
-      "via": [],
-      "own": false,
-      "new": 0,
-      "dupe": 0
-     },
-     {
-      "name": "Colac Library",
-      "how": "TryBooking (1 gigs from 1 of 1 links)",
-      "hint": "found at / \u2014 set events_url to lock it in",
-      "state": "read",
-      "via": [
-       "TryBooking"
-      ],
-      "own": false,
-      "new": 0,
-      "dupe": 0
-     },
-     {
-      "name": "Corio Library",
-      "how": "TryBooking (1 gigs from 1 of 1 links)",
-      "hint": "found at / \u2014 set events_url to lock it in",
-      "state": "read",
-      "via": [
-       "TryBooking"
-      ],
-      "own": false,
-      "new": 0,
-      "dupe": 0
-     },
-     {
-      "name": "Creative Geelong Makers Hub",
-      "how": "Eventbrite API (12)",
-      "hint": null,
-      "state": "read",
-      "via": [
-       "Eventbrite"
-      ],
-      "own": false,
-      "new": 8,
-      "dupe": 4
-     },
-     {
-      "name": "Cuda Bar",
-      "how": "site did not respond",
-      "hint": null,
-      "state": "dead",
-      "via": [],
-      "own": false,
-      "new": 0,
-      "dupe": 0
-     },
-     {
-      "name": "Elephant & Castle Hotel",
-      "how": "TryBooking (1 gigs from 1 of 1 links)",
-      "hint": "found at /events \u2014 set events_url to lock it in",
-      "state": "read",
-      "via": [
-       "TryBooking"
-      ],
-      "own": false,
-      "new": 0,
-      "dupe": 0
-     },
-     {
-      "name": "Flying Brick Cider Co",
-      "how": "nothing machine-readable",
-      "hint": "homepage; no gig page found",
-      "state": "nothing",
-      "via": [],
-      "own": false,
-      "new": 0,
-      "dupe": 0
-     },
-     {
-      "name": "Forrest Mountain Bike and Cycling Club",
-      "how": "nothing machine-readable",
-      "hint": "homepage; no gig page found",
-      "state": "nothing",
-      "via": [],
-      "own": false,
-      "new": 0,
-      "dupe": 0
-     },
-     {
-      "name": "Gather",
-      "how": "robots.txt asks us not to read it",
-      "hint": null,
-      "state": "refused",
-      "via": [],
-      "own": false,
-      "new": 0,
-      "dupe": 0
-     },
-     {
-      "name": "Geelong Library and Heritage Centre (The Dome)",
-      "how": "TryBooking (1 gigs from 1 of 1 links)",
-      "hint": "found at / \u2014 set events_url to lock it in",
-      "state": "read",
-      "via": [
-       "TryBooking"
-      ],
-      "own": false,
-      "new": 0,
-      "dupe": 0
-     },
-     {
-      "name": "Geelong West Library",
-      "how": "TryBooking (1 gigs from 1 of 1 links)",
-      "hint": "found at / \u2014 set events_url to lock it in",
-      "state": "read",
-      "via": [
-       "TryBooking"
-      ],
-      "own": false,
-      "new": 0,
-      "dupe": 0
-     },
-     {
-      "name": "Grand Hotel Portarlington",
-      "how": "nothing machine-readable",
-      "hint": "homepage; no gig page found",
-      "state": "nothing",
-      "via": [],
-      "own": false,
-      "new": 0,
-      "dupe": 0
-     },
-     {
-      "name": "Great Ocean Road Brewhouse",
-      "how": "nothing machine-readable",
-      "hint": "homepage; no gig page found",
-      "state": "nothing",
-      "via": [],
-      "own": false,
-      "new": 0,
-      "dupe": 0
-     },
-     {
-      "name": "Highton Library",
-      "how": "TryBooking (1 gigs from 1 of 1 links)",
-      "hint": "found at / \u2014 set events_url to lock it in",
-      "state": "read",
-      "via": [
-       "TryBooking"
-      ],
-      "own": false,
-      "new": 0,
-      "dupe": 0
-     },
-     {
-      "name": "Jan Juc Surf Life Saving Club",
-      "how": "nothing machine-readable",
-      "hint": "homepage; no gig page found",
-      "state": "nothing",
-      "via": [],
-      "own": false,
-      "new": 0,
-      "dupe": 0
-     },
-     {
-      "name": "Kardinia Park Precinct",
-      "how": "robots.txt asks us not to read it",
-      "hint": null,
-      "state": "refused",
-      "via": [],
-      "own": false,
-      "new": 0,
-      "dupe": 0
-     },
-     {
-      "name": "Lambys Tavern",
-      "how": "nothing machine-readable",
-      "hint": "homepage; no gig page found",
-      "state": "nothing",
-      "via": [],
-      "own": false,
-      "new": 0,
-      "dupe": 0
-     },
-     {
-      "name": "Lara Library",
-      "how": "TryBooking (1 gigs from 1 of 1 links)",
-      "hint": "found at / \u2014 set events_url to lock it in",
-      "state": "read",
-      "via": [
-       "TryBooking"
-      ],
-      "own": false,
-      "new": 0,
-      "dupe": 0
-     },
-     {
-      "name": "Last One Inn",
-      "how": "nothing machine-readable",
-      "hint": "homepage; no gig page found",
-      "state": "nothing",
-      "via": [],
-      "own": false,
-      "new": 0,
-      "dupe": 0
-     },
-     {
-      "name": "Leopold Library",
-      "how": "TryBooking (1 gigs from 1 of 1 links)",
-      "hint": "found at / \u2014 set events_url to lock it in",
-      "state": "read",
-      "via": [
-       "TryBooking"
-      ],
-      "own": false,
-      "new": 0,
-      "dupe": 0
-     },
-     {
-      "name": "Little Creatures Brewery",
-      "how": "nothing machine-readable",
-      "hint": "homepage; no gig page found",
-      "state": "nothing",
-      "via": [],
-      "own": false,
-      "new": 0,
-      "dupe": 0
-     },
-     {
-      "name": "Lorne Hotel",
-      "how": "nothing machine-readable",
-      "hint": "homepage; no gig page found",
-      "state": "nothing",
-      "via": [],
-      "own": false,
-      "new": 0,
-      "dupe": 0
-     },
-     {
-      "name": "Mt Rothwell Safe Haven",
-      "how": "Eventbrite API (6)",
-      "hint": null,
-      "state": "read",
-      "via": [
-       "Eventbrite"
-      ],
-      "own": false,
-      "new": 4,
-      "dupe": 2
-     },
-     {
-      "name": "National Hotel",
-      "how": "nothing machine-readable",
-      "hint": "homepage; no gig page found",
-      "state": "nothing",
-      "via": [],
-      "own": false,
-      "new": 0,
-      "dupe": 0
-     },
-     {
-      "name": "Newcomb Library",
-      "how": "TryBooking (1 gigs from 1 of 1 links)",
-      "hint": "found at / \u2014 set events_url to lock it in",
-      "state": "read",
-      "via": [
-       "TryBooking"
-      ],
-      "own": false,
-      "new": 0,
-      "dupe": 0
-     },
-     {
-      "name": "Ocean Grove Library",
-      "how": "TryBooking (1 gigs from 1 of 1 links)",
-      "hint": "found at / \u2014 set events_url to lock it in",
-      "state": "read",
-      "via": [
-       "TryBooking"
-      ],
-      "own": false,
-      "new": 0,
-      "dupe": 0
-     },
-     {
-      "name": "Oneday Estate",
-      "how": "Humanitix (3 gigs from 3 of 3 links)",
-      "hint": "found at /events \u2014 set events_url to lock it in",
-      "state": "read",
-      "via": [
-       "Humanitix"
-      ],
-      "own": false,
-      "new": 0,
-      "dupe": 0
-     },
-     {
-      "name": "Patagonia Torquay",
-      "how": "nothing machine-readable",
-      "hint": null,
-      "state": "nothing",
-      "via": [],
-      "own": false,
-      "new": 0,
-      "dupe": 0
-     },
-     {
-      "name": "Piano Bar Geelong",
-      "how": "nothing machine-readable",
-      "hint": "homepage; no gig page found",
-      "state": "nothing",
-      "via": [],
-      "own": false,
-      "new": 0,
-      "dupe": 0
-     },
-     {
-      "name": "Provenance Wines",
-      "how": "nothing machine-readable",
-      "hint": "homepage; no gig page found",
-      "state": "nothing",
-      "via": [],
-      "own": false,
-      "new": 0,
-      "dupe": 0
-     },
-     {
-      "name": "Queenscliff Brewhouse",
-      "how": "nothing machine-readable",
-      "hint": "homepage; no gig page found",
-      "state": "nothing",
-      "via": [],
-      "own": false,
-      "new": 0,
-      "dupe": 0
-     },
-     {
-      "name": "Queenscliff Library",
-      "how": "TryBooking (1 gigs from 1 of 1 links)",
-      "hint": "found at / \u2014 set events_url to lock it in",
-      "state": "read",
-      "via": [
-       "TryBooking"
-      ],
-      "own": false,
-      "new": 0,
-      "dupe": 0
-     },
-     {
-      "name": "Queenscliff Railway Station",
-      "how": "site did not respond",
-      "hint": null,
-      "state": "dead",
-      "via": [],
-      "own": false,
-      "new": 0,
-      "dupe": 0
-     },
-     {
-      "name": "Queenscliff Town Hall",
-      "how": "robots.txt asks us not to read it",
-      "hint": null,
-      "state": "refused",
-      "via": [],
-      "own": false,
-      "new": 0,
-      "dupe": 0
-     },
-     {
-      "name": "Saints and Sailors",
-      "how": "nothing machine-readable",
-      "hint": "homepage; no gig page found",
-      "state": "nothing",
-      "via": [],
-      "own": false,
-      "new": 0,
-      "dupe": 0
-     },
-     {
-      "name": "Surf Coast Environment Group",
-      "how": "schema.org on the page (3); Humanitix (11 gigs from 65 of 65 links)",
-      "hint": null,
-      "state": "read",
-      "via": [
-       "Humanitix"
-      ],
-      "own": false,
-      "new": 0,
-      "dupe": 0
-     },
-     {
-      "name": "Surf Coast Mountain Bike Club",
-      "how": "nothing machine-readable",
-      "hint": "homepage; no gig page found",
-      "state": "nothing",
-      "via": [],
-      "own": false,
-      "new": 0,
-      "dupe": 0
-     },
-     {
-      "name": "Surf Coast Shire Offices",
-      "how": "nothing machine-readable",
-      "hint": "homepage; no gig page found",
-      "state": "nothing",
-      "via": [],
-      "own": false,
-      "new": 0,
-      "dupe": 0
-     },
-     {
-      "name": "The 18th Amendment Bar",
-      "how": "nothing machine-readable",
-      "hint": "found at / \u2014 set events_url to lock it in",
-      "state": "nothing",
-      "via": [],
-      "own": false,
-      "new": 0,
-      "dupe": 0
-     },
-     {
-      "name": "The Book Club Social",
-      "how": "schema.org on the page (2); Humanitix (15 gigs from 71 of 71 links)",
-      "hint": null,
-      "state": "read",
-      "via": [
-       "Humanitix"
-      ],
-      "own": false,
-      "new": 0,
-      "dupe": 0
-     },
-     {
-      "name": "The Sewing Collective",
-      "how": "nothing machine-readable",
-      "hint": "homepage; no gig page found",
-      "state": "nothing",
-      "via": [],
-      "own": false,
-      "new": 0,
-      "dupe": 0
-     },
-     {
-      "name": "The Sound Doctor",
-      "how": "schema.org on the page (4); Humanitix (16 gigs from 78 of 78 links)",
-      "hint": null,
-      "state": "read",
-      "via": [
-       "Humanitix"
-      ],
-      "own": false,
-      "new": 0,
-      "dupe": 4
-     },
-     {
-      "name": "The Whiskery",
-      "how": "site did not respond",
-      "hint": null,
-      "state": "dead",
-      "via": [],
-      "own": false,
-      "new": 0,
-      "dupe": 0
-     },
-     {
-      "name": "The Wool Exchange Entertainment Complex",
-      "how": "nothing machine-readable",
-      "hint": "found at / \u2014 set events_url to lock it in",
-      "state": "nothing",
-      "via": [],
-      "own": false,
-      "new": 0,
-      "dupe": 0
-     },
-     {
-      "name": "Torquay Bowls Club",
-      "how": "Eventbrite API (1)",
-      "hint": null,
-      "state": "read",
-      "via": [
-       "Eventbrite"
-      ],
-      "own": false,
-      "new": 1,
-      "dupe": 0
-     },
-     {
-      "name": "Torquay Hotel",
-      "how": "own listing (14 gigs over 2 pages); Oztix (13 gigs from 13 of 13 links)",
-      "hint": null,
-      "state": "read",
-      "via": [
-       "Oztix"
-      ],
-      "own": true,
-      "new": 0,
-      "dupe": 1
-     },
-     {
-      "name": "Waurn Ponds Library",
-      "how": "TryBooking (1 gigs from 1 of 1 links)",
-      "hint": "found at / \u2014 set events_url to lock it in",
-      "state": "read",
-      "via": [
-       "TryBooking"
-      ],
-      "own": false,
-      "new": 0,
-      "dupe": 0
-     },
-     {
-      "name": "Western Heights College Library",
-      "how": "TryBooking (1 gigs from 1 of 1 links)",
-      "hint": "found at / \u2014 set events_url to lock it in",
-      "state": "read",
-      "via": [
-       "TryBooking"
-      ],
-      "own": false,
-      "new": 0,
-      "dupe": 0
-     },
-     {
-      "name": "Workers Club Geelong",
-      "how": "nothing machine-readable",
-      "hint": "found at / \u2014 set events_url to lock it in",
-      "state": "nothing",
-      "via": [],
-      "own": false,
-      "new": 0,
-      "dupe": 0
-     },
-     {
-      "name": "You Yangs Mountain Bike Club",
-      "how": "site did not respond",
-      "hint": null,
-      "state": "dead",
-      "via": [],
-      "own": false,
-      "new": 0,
-      "dupe": 0
-     }
-    ],
-    "drift": []
    }
   ],
   "ok": true,
