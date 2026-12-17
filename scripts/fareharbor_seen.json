@@ -1,6 +1,12 @@
 {
  "note": "Every FareHarbor availability ever offered, keyed <shortname>/<item pk>/<date>. Delete a line to be offered that date again.",
  "offered": [
+  "portphillipferries/608094/2026-12-18",
+  "portphillipferries/608094/2026-12-19",
+  "portphillipferries/608094/2026-12-21",
+  "portphillipferries/608094/2026-12-23",
+  "portphillipferries/608094/2026-12-26",
+  "portphillipferries/608094/2026-12-30",
   "portphillipferries/757104/2026-10-27",
   "portphillipferries/761973/2026-10-24"
  ]
