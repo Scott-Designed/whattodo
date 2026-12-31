@@ -2,25 +2,25 @@
  "note": "What each watched page looked like last time. `quiet` is whether its \"nothing on\" sentence was present; `since` is when it last moved. Delete an entry to be told about that page afresh.",
  "pages": {
   "parkconnect-junior-ranger": {
-   "hash": "d4629cea9ae0",
-   "chars": 20155,
+   "hash": "89c719f1799e",
+   "chars": 19600,
    "quiet": false,
-   "since": "2026-12-28",
-   "read": "2026-12-28"
+   "since": "2026-12-31",
+   "read": "2026-12-31"
   },
   "parkconnect-find-activities": {
    "hash": "a61b4d85145e",
    "chars": 1561,
    "quiet": false,
    "since": "2026-12-14",
-   "read": "2026-12-28"
+   "read": "2026-12-31"
   },
   "ppf-fish-club": {
-   "hash": "bf9b581201f9",
+   "hash": "c5217f58a564",
    "chars": 11387,
    "quiet": null,
-   "since": "2026-12-28",
-   "read": "2026-12-28"
+   "since": "2026-12-31",
+   "read": "2026-12-31"
   }
  }
 }
